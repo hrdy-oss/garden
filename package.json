@@ -1,8 +1,12 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "description": "GreenSpace botanical encyclopedia and garden explorer for SMK Negeri 1 Adiwerna.",
   "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
