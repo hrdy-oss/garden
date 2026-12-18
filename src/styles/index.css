@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #164B35;
+  --color-deep: #103B2C;
+  --color-sage: #A8BDA7;
+  --color-soft: #EAF1E8;
+  --color-warm: #FAFAF6;
+  --color-gold: #C8A66A;
+  --color-charcoal: #252B27;
+  --color-muted: #727D74;
+  --color-line: #E3E9E1;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --radius-card: 1.75rem;
+  --radius-panel: 2.25rem;
+  --radius-hero: 2rem;
+
+  --shadow-soft: 0 18px 48px -26px rgba(16, 59, 44, 0.28);
+  --shadow-float: 0 28px 64px -24px rgba(9, 38, 27, 0.42);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    background: var(--color-warm);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-deep);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Immersive homepage hero: keeps the editorial proportions without overflowing short viewports. */
+  .hero-frame {
+    min-height: clamp(43rem, calc(100svh - 1.5rem), 54rem);
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(7, 31, 22, 0.9) 0%,
+        rgba(8, 36, 25, 0.68) 38%,
+        rgba(8, 36, 25, 0.24) 72%,
+        rgba(8, 36, 25, 0.34) 100%
+      ),
+      linear-gradient(0deg, rgba(7, 31, 22, 0.66) 0%, rgba(7, 31, 22, 0) 48%);
+  }
+
+  .garden-plot-pattern {
+    background-color: var(--color-deep);
+    background-image:
+      radial-gradient(circle at 18% 24%, rgba(168, 189, 167, 0.14) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 78% 68%, rgba(168, 189, 167, 0.11) 0 2px, transparent 2.5px);
+    background-size: 44px 44px, 62px 62px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-frame {
+    min-height: 43rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
