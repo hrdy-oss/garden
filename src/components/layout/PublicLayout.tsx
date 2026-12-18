@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer'
+import IntroAnimation from './IntroAnimation'
 import Navbar from './Navbar'
 
 export default function PublicLayout() {
@@ -20,6 +21,7 @@ export default function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <IntroAnimation />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:text-warm"

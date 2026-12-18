@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Organic Intro Animation</title>
+  <style>
+    /* Reset dasar */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #F7F7F4;
+      color: #163C2B;
+      overflow-x: hidden;
+    }
+
+    /* Kunci scroll selama preloader aktif */
+    body.preloader-active {
+      overflow: hidden;
+    }
+
+    /* ===========================
+       1. PRELOADER OVERLAY
+    =========================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #163C2B; /* Deep Forest Green */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Efek tirai ke atas */
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle noise texture agar warna terasa lebih dalam & mewah */
+    #preloader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(247, 247, 244, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* State keluar (tirai naik) */
+    #preloader.exit {
+      transform: translateY(-100%);
+      visibility: hidden;
+    }
+
+    /* ===========================
+       2. LOGO SVG & KOREOGRAFI
+    =========================== */
+    .logo-wrapper {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    #preloader.exit .logo-wrapper {
+      transform: translateY(-18px) scale(0.96);
+      opacity: 0;
+    }
+
+    .brand-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Lingkaran luar tipis (aksen elegan) */
+    .logo-ring {
+      fill: none;
+      stroke: rgba(200, 181, 138, 0.35); /* Muted Champagne */
+      stroke-width: 1.25;
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      transform-origin: center;
+      transform: rotate(-90deg);
+      animation: drawRing 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    /* Garis daun utama */
+    .leaf-outline {
+      fill: none;
+      stroke: #F7F7F4; /* Soft Ivory */
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawLeaf 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    /* Tulang daun tengah */
+    .leaf-vein {
+      fill: none;
+      stroke: #F7F7F4;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 70;
+      stroke-dashoffset: 70;
+      animation: drawVein 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+    }
+
+    /* Kilau lembut (shimmer) setelah garis selesai digambar */
+    .shimmer-overlay {
+      animation: softPulse 0.8s ease 1.45s forwards;
+    }
+
+    @keyframes drawRing {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes drawLeaf {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes drawVein {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes softPulse {
+      0% { filter: drop-shadow(0 0 0 rgba(247, 247, 244, 0)); }
+      50% { filter: drop-shadow(0 0 12px rgba(247, 247, 244, 0.35)); }
+      100% { filter: drop-shadow(0 0 0 rgba(247, 247, 244, 0)); }
+    }
+
+    /* ===========================
+       3. KONTEN UTAMA (HERO)
+    =========================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.page-ready .hero-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-item:nth-child(2) {
+      transition-delay: 0.12s;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      color: #4A5D52;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    /* Tombol untuk tes ulang animasi */
+    .replay-btn {
+      margin-top: 2rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid #163C2B;
+      background: transparent;
+      color: #163C2B;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: #163C2B;
+      color: #F7F7F4;
+    }
+
+    /* Aksesibilitas: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      #preloader {
+        transition: opacity 0.4s ease;
+      }
+      #preloader.exit {
+        transform: none;
+        opacity: 0;
+      }
+      .logo-ring, .leaf-outline, .leaf-vein {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body class="preloader-active">
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="logo-wrapper shimmer-overlay">
+      <svg class="brand-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Lingkaran pembatas luar -->
+        <circle class="logo-ring" cx="50" cy="50" r="46" />
+        
+        <!-- Outline Daun -->
+        <path class="leaf-outline"
+              d="M27 72 C24 50, 38 30, 70 28 C72 56, 56 72, 34 68" />
+        
+        <!-- Tulang Daun -->
+        <path class="leaf-vein"
+              d="M28 71 C38 58, 48 48, 56 44" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA WEBSITE -->
+  <main class="hero">
+    <h1 class="hero-item">Elegance in Every Detail</h1>
+    <p class="hero-item">
+      Transisi masuk selesai dengan mulus. Animasi ini hanya diputar sekali per sesi browser agar pengalaman navigasi tetap cepat.
+    </p>
+    <button class="replay-btn hero-item" onclick="replayIntro()">Putar Ulang Animasi</button>
+  </main>
+
+  <script>
+    const PRELOADER_KEY = 'intro_animation_played';
+    const preloader = document.getElementById('preloader');
+
+    function finishIntro() {
+      preloader.classList.add('exit');
+      document.body.classList.remove('preloader-active');
+      document.body.classList.add('page-ready');
+      sessionStorage.setItem(PRELOADER_KEY, 'true');
+
+      // Hapus elemen dari aliran klik setelah transisi selesai
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 950);
+    }
+
+    function initIntro() {
+      const alreadyPlayed = sessionStorage.getItem(PRELOADER_KEY);
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Jika sudah pernah diputar di sesi ini, langsung tampilkan konten
+      if (alreadyPlayed) {
+        preloader.style.display = 'none';
+        document.body.classList.remove('preloader-active');
+        document.body.classList.add('page-ready');
+        return;
+      }
+
+      // Durasi sebelum tirai mulai naik
+      const delay = prefersReducedMotion ? 400 : 2000;
+      setTimeout(finishIntro, delay);
+    }
+
+    // Fungsi opsional untuk tombol "Putar Ulang" saat testing
+    function replayIntro() {
+      sessionStorage.removeItem(PRELOADER_KEY);
+      location.reload();
+    }
+
+    // Jalankan saat halaman selesai dimuat
+    window.addEventListener('DOMContentLoaded', initIntro);
+  </script>
+</body>
+</html>

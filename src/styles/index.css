@@ -70,6 +70,111 @@
 }
 
 @layer components {
+  body.intro-active {
+    overflow: hidden;
+  }
+
+  .intro-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #163c2b;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .intro-preloader::before {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(247, 247, 244, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    content: '';
+    pointer-events: none;
+  }
+
+  .intro-exit {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+
+  .intro-logo {
+    width: 112px;
+    height: 112px;
+    transition:
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.6s ease;
+  }
+
+  .intro-exit .intro-logo {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+
+  .intro-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .intro-ring,
+  .intro-leaf,
+  .intro-vein {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .intro-ring {
+    stroke: rgba(200, 181, 138, 0.35);
+    stroke-width: 1.25;
+    stroke-dasharray: 290;
+    stroke-dashoffset: 290;
+    transform: rotate(-90deg);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: intro-draw-ring 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+
+  .intro-leaf {
+    stroke: #f7f7f4;
+    stroke-width: 4.5;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    animation: intro-draw-leaf 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  }
+
+  .intro-vein {
+    stroke: #f7f7f4;
+    stroke-width: 4;
+    stroke-dasharray: 70;
+    stroke-dashoffset: 70;
+    animation: intro-draw-vein 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+  }
+
+  .intro-shimmer {
+    animation: intro-soft-pulse 0.8s ease 1.45s forwards;
+  }
+
+  @keyframes intro-draw-ring {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes intro-draw-leaf {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes intro-draw-vein {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes intro-soft-pulse {
+    50% { filter: drop-shadow(0 0 12px rgba(247, 247, 244, 0.35)); }
+  }
+
   /* Immersive homepage hero: keeps the editorial proportions without overflowing short viewports. */
   .hero-frame {
     min-height: clamp(43rem, calc(100svh - 1.5rem), 54rem);
@@ -113,5 +218,9 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .intro-preloader {
+    transition-duration: 0.4s !important;
   }
 }
