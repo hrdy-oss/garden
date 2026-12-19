@@ -1,12 +1,17 @@
 import axios from 'axios'
 
-export type ApiResponse<T> = { success: boolean; message: string; data: T; errors?: Record<string, string[]> }
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? 'http://localhost:8787'
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1',
+  baseURL: apiBaseUrl,
   headers: { Accept: 'application/json' },
-  timeout: 10000,
+  timeout: 15000,
 })
 
-export type Health = { application: string; version: string; status: string }
-export const getHealth = async () => (await api.get<ApiResponse<Health>>('/health')).data
+export const setAdminToken = (token: string | null) => {
+  if (token) api.defaults.headers.common.Authorization = `Bearer ${token}`
+  else delete api.defaults.headers.common.Authorization
+}
+
+export type Health = { status: string; service: string }
+export const getHealth = async () => (await api.get<Health>('/api/health')).data

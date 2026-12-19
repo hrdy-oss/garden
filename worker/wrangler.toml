@@ -1,0 +1,14 @@
+name = "greenspace-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-19"
+
+[vars]
+# Set the production frontend origin before deploying.
+FRONTEND_ORIGIN = "https://garden-iota.vercel.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "greenspace-db"
+database_id = "4ddf995d-57da-47e8-85c0-b4b751ed7fe6"
+migrations_dir = "migrations"
+
