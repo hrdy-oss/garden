@@ -149,7 +149,8 @@ export default {
         return withCors(json({ error: 'Metode tidak didukung.' }, 405))
       }
       return withCors(json({ error: 'Endpoint tidak ditemukan.' }, 404))
-    } catch {
+    } catch (error) {
+      console.error('GreenSpace API request failed', error instanceof Error ? { name: error.name, message: error.message } : String(error))
       return withCors(json({ error: 'Terjadi kesalahan pada server.' }, 500))
     }
   },

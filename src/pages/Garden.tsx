@@ -3,7 +3,6 @@ import {
   BookOpen,
   Clock,
   Compass,
-  Map,
   MapPin,
   Sprout,
 } from 'lucide-react'
@@ -15,7 +14,9 @@ import { ButtonLink } from '../components/ui/Button'
 import ImageFrame from '../components/ui/ImageFrame'
 import Reveal from '../components/ui/Reveal'
 import SectionHeading, { SectionLabel } from '../components/ui/SectionHeading'
+import GardenLocationMap from '../components/garden/GardenLocationMap'
 import { IMG } from '../content/media'
+import { GARDEN_LOCATION } from '../content/site'
 
 const plannedFeatures = [
   {
@@ -176,34 +177,29 @@ export default function Garden() {
                       </span>
                     </div>
 
-                    <div className="mt-5 rounded-[1.4rem] border border-dashed border-sage/30 bg-deep/25 px-5 py-8 text-center sm:px-7 sm:py-10">
-                      <span className="mx-auto grid size-14 place-items-center rounded-full bg-white/10 text-sage">
-                        <Map aria-hidden size={25} strokeWidth={1.6} />
-                      </span>
-                      <p className="mt-5 font-display text-[1.75rem] leading-[1.08] font-medium tracking-[-0.03em] text-white">
-                        Map awaiting verified layout
-                      </p>
-                      <p className="mx-auto mt-3 max-w-xs text-xs leading-6 text-soft/65">
-                        No plot positions, boundaries or garden photos are shown here yet. The
-                        interactive explorer will open only when real school records are
-                        available.
-                      </p>
+                    <div className="mt-5">
+                      <GardenLocationMap location={GARDEN_LOCATION} />
                     </div>
 
                     <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-xs">
                       <div>
                         <dt className="text-[0.6rem] font-medium tracking-[0.16em] text-sage/60 uppercase">
-                          Data source
+                          Garden location
                         </dt>
-                        <dd className="mt-1 font-medium text-soft/90">School plot records</dd>
+                        <dd className="mt-1 font-medium text-soft/90">
+                          {GARDEN_LOCATION ? 'Verified' : 'Pending verification'}
+                        </dd>
                       </div>
                       <div>
                         <dt className="text-[0.6rem] font-medium tracking-[0.16em] text-sage/60 uppercase">
-                          Status
+                          Plot layout
                         </dt>
                         <dd className="mt-1 font-medium text-soft/90">Pending verification</dd>
                       </div>
                     </dl>
+                    <p className="mt-3 text-[0.7rem] leading-5 text-soft/55">
+                      Detailed plot boundaries are still pending official school records.
+                    </p>
                   </div>
                 </Reveal>
               </div>

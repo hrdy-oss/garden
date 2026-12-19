@@ -81,3 +81,18 @@ export type GardenSpotlightData = {
   image: MediaImage
   plants: Array<{ name: string; scientificName: string }>
 }
+
+/** Populate only from an address and Google Maps links confirmed by the school. */
+export type GardenLocation = {
+  placeName: string
+  addressLines: string[]
+  /** Full Google Maps link used by "Open in Google Maps". */
+  mapsUrl: string
+  /** iframe src from Google Maps → Share → Embed a map (https://www.google.com/maps/embed?...). */
+  embedUrl: string
+  directionsUrl?: string
+  coordinates?: { lat: number; lng: number }
+  /** ISO date, e.g. "2026-12-19". */
+  verifiedAt: string
+  sourceNote?: string
+}
