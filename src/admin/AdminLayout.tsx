@@ -39,7 +39,7 @@ export default function AdminLayout() {
   }, [drawerOpen])
 
   const sidebar = (mobile = false) => (
-    <aside className={cn('flex h-full flex-col bg-deep text-warm', mobile ? 'w-[17rem]' : collapsed ? 'w-[5.25rem]' : 'w-[17rem]')}>
+    <aside className={cn('flex h-full flex-col bg-deep text-warm', mobile ? 'relative z-10 w-[17rem]' : collapsed ? 'w-[5.25rem]' : 'w-[17rem]')}>
       <div className="flex h-20 items-center gap-3 border-b border-white/10 px-5">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sage text-deep"><Sprout size={20} /></span>
         {(!collapsed || mobile) && <div><p className="font-display text-lg leading-none">GreenSpace</p><p className="mt-1 text-[0.62rem] tracking-[0.18em] text-sage uppercase">Admin workspace</p></div>}
@@ -63,7 +63,7 @@ export default function AdminLayout() {
   return (
     <div className="admin-legacy min-h-screen bg-warm lg:flex">
       <div className={cn('hidden shrink-0 transition-[width] duration-200 lg:block', collapsed ? 'w-[5.25rem]' : 'w-[17rem]')}>{sidebar()}</div>
-      {drawerOpen && <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation"><button type="button" aria-label="Close navigation" className="absolute inset-0 bg-deep/50" onClick={() => setDrawerOpen(false)} />{sidebar(true)}</div>}
+      {drawerOpen && <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation"><button type="button" aria-label="Close navigation" className="absolute inset-0 z-0 bg-deep/50" onClick={() => setDrawerOpen(false)} />{sidebar(true)}</div>}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line bg-warm/95 px-4 backdrop-blur sm:px-7">
           <div className="flex items-center gap-3"><button type="button" aria-label="Open navigation" className="rounded-full p-2 text-deep hover:bg-soft lg:hidden" onClick={() => setDrawerOpen(true)}><Menu size={21} /></button><button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className="hidden rounded-full p-2 text-deep hover:bg-soft lg:grid" onClick={() => setCollapsed(value => { localStorage.setItem('greenspace-admin-sidebar', value ? 'expanded' : 'collapsed'); return !value })}>{collapsed ? <ArrowRightFromLine size={19} /> : <ArrowLeftFromLine size={19} />}</button><span className="text-xs text-muted sm:text-sm">GreenSpace <span className="mx-1 text-line">/</span> Administrator</span></div>
