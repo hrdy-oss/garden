@@ -13,7 +13,7 @@ export default function AdminLogin() {
   const location = useLocation()
   const destination = (location.state as { from?: string } | null)?.from ?? '/admin/dashboard'
 
-  if (loading) return <div className="grid min-h-screen place-items-center bg-warm"><LoaderCircle className="animate-spin text-forest" /></div>
+  if (loading) return <div className="admin-legacy grid min-h-screen place-items-center bg-warm"><LoaderCircle className="animate-spin text-forest" /></div>
   if (admin) return <Navigate to={destination} replace />
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -26,7 +26,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="grid min-h-screen bg-warm lg:grid-cols-[1fr_1fr]">
+    <main className="admin-legacy grid min-h-screen bg-warm lg:grid-cols-[1fr_1fr]">
       <section className="relative hidden overflow-hidden bg-deep p-12 text-warm lg:flex lg:flex-col lg:justify-between xl:p-16">
         <div className="absolute -right-32 -bottom-36 size-[30rem] rounded-full border border-sage/15" /><div className="absolute -right-16 -bottom-20 size-[20rem] rounded-full border border-sage/15" />
         <Link to="/" className="relative inline-flex items-center gap-3"><span className="grid size-11 place-items-center rounded-full bg-sage text-deep"><Leaf size={21} /></span><span className="font-display text-2xl">GreenSpace</span></Link>

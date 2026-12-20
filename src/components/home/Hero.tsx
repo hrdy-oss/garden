@@ -31,7 +31,7 @@ function HeroStatsCard({ stats, className = '' }: { stats: HomeStats | null; cla
       variants={child}
       aria-label="GreenSpace at a glance"
       className={cn(
-        'w-full max-w-sm rounded-[1.65rem] border border-white/15 bg-deep/80 p-4 text-warm shadow-float backdrop-blur-md sm:p-5 xl:max-w-[20rem]',
+        'w-full max-w-sm rounded-xl border border-white/15 bg-deep/80 p-4 text-warm shadow-float backdrop-blur-md sm:p-5 xl:max-w-[20rem]',
         className,
       )}
     >
@@ -106,7 +106,7 @@ export default function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="px-3 pt-20 sm:px-5 sm:pt-24">
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="hero-frame relative isolate flex overflow-hidden rounded-[1.9rem] bg-deep sm:rounded-[2.4rem]">
+        <div className="hero-frame relative isolate flex overflow-hidden rounded-xl bg-deep sm:rounded-2xl">
           <ImageFrame
             src={IMG.gardenPath}
             alt="Illustrative botanical garden with a curved path framed by flowering plants and greenery"
@@ -140,7 +140,7 @@ export default function Hero() {
                   Discover the{' '}
                   <span className="block">
                     beauty of{' '}
-                    <em className="font-medium text-sage italic">nature.</em>
+                    <em className="font-medium text-sage not-italic">nature.</em>
                   </span>
                 </motion.h1>
 

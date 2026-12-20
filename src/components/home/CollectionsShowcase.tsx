@@ -109,7 +109,7 @@ export default function CollectionsShowcase() {
             eyebrow="Living collections"
             title={
               <span id="collections-heading">
-                Explore our <em className="font-medium italic">living</em> collections.
+                Explore our <em className="font-medium not-italic">living</em> collections.
               </span>
             }
             description="Discover the plants and natural spaces that make our school environment unique."

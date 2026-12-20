@@ -2,6 +2,7 @@ import { Leaf, Menu, Search, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import useBodyScrollLock from '../../hooks/useBodyScrollLock'
 import { NAV_ITEMS } from '../../lib/nav'
 import { cn } from '../../lib/utils'
 import SearchOverlay from './SearchOverlay'
@@ -49,6 +50,7 @@ export default function Navbar() {
   const { pathname } = useLocation()
 
   const closeSearch = useCallback(() => setSearchOpen(false), [])
+  useBodyScrollLock(open)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 14)
@@ -82,19 +84,17 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <div ref={headerRef} className="pointer-events-auto relative mx-auto max-w-[1240px]">
-          <div
-            className={cn(
-              'flex h-14 items-center justify-between rounded-full border border-white/70 pr-1.5 pl-4 backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 sm:h-16 sm:pl-6 sm:pr-2',
-              scrolled || open || searchOpen
-                ? 'bg-white/95 shadow-[0_16px_42px_-20px_rgba(16,59,44,0.45)]'
-                : 'bg-white/90 shadow-[0_12px_34px_-22px_rgba(16,59,44,0.38)]',
-            )}
-          >
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color] duration-300',
+          scrolled || open || searchOpen ? 'border-line bg-warm/95' : 'border-transparent bg-warm/80',
+        )}
+      >
+        <div ref={headerRef} className="relative mx-auto max-w-[1240px] px-4 sm:px-6">
+          <div className="flex h-16 items-center justify-between gap-6">
             <BrandLogo />
 
-            <nav aria-label="Main" className="hidden items-center gap-2 lg:flex">
+            <nav aria-label="Main" className="hidden h-full items-center gap-7 lg:flex">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -102,10 +102,10 @@ export default function Navbar() {
                   end={item.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'rounded-full px-3.5 py-2 text-[0.82rem] font-medium transition-colors duration-200 xl:px-4 xl:text-[0.85rem]',
+                      'relative flex h-full items-center text-sm font-medium transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-forest after:transition-transform after:duration-200',
                       isActive
-                        ? 'bg-soft text-forest'
-                        : 'text-charcoal/70 hover:bg-soft/70 hover:text-forest',
+                        ? 'text-forest after:scale-x-100'
+                        : 'text-charcoal/70 after:scale-x-0 hover:text-forest',
                     )
                   }
                 >
@@ -123,14 +123,14 @@ export default function Navbar() {
                   setOpen(false)
                   setSearchOpen(true)
                 }}
-                className="grid size-10 place-items-center rounded-full text-deep transition-colors duration-200 hover:bg-soft"
+                className="grid size-10 place-items-center rounded-lg text-deep transition-colors duration-200 hover:bg-soft"
               >
                 <Search aria-hidden size={18} strokeWidth={2} />
               </button>
               <button
                 ref={menuButtonRef}
                 type="button"
-                className="grid size-10 place-items-center rounded-full text-deep transition-colors duration-200 hover:bg-soft lg:hidden"
+                className="grid size-10 place-items-center rounded-lg text-deep transition-colors duration-200 hover:bg-soft lg:hidden"
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
@@ -146,11 +146,11 @@ export default function Navbar() {
               <motion.nav
                 id="mobile-menu"
                 aria-label="Mobile"
-                initial={{ opacity: 0, y: -8, scale: 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.985 }}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-x-0 top-[calc(100%+0.5rem)] origin-top overflow-hidden rounded-panel border border-line bg-warm p-3 shadow-float lg:hidden"
+                className="absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-warm px-4 pt-2 pb-4 shadow-float sm:px-6 lg:hidden"
               >
                 <div className="flex flex-col">
                   {NAV_ITEMS.map((item) => (
@@ -161,21 +161,21 @@ export default function Navbar() {
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
                         cn(
-                          'flex items-center justify-between rounded-2xl px-4 py-3 font-display text-[1.35rem] leading-none font-medium tracking-[-0.02em] transition-colors',
-                          isActive
-                            ? 'bg-soft text-forest'
-                            : 'text-charcoal hover:bg-soft/60 hover:text-forest',
+                          'flex items-center justify-between border-b border-line py-4 text-base font-medium transition-colors',
+                          isActive ? 'text-forest' : 'text-charcoal hover:text-forest',
                         )
                       }
                     >
-                      {item.label}
-                      <span aria-hidden className="text-xs text-muted">
-                        ↗
-                      </span>
+                      {({ isActive }) => (
+                        <>
+                          {item.label}
+                          {isActive && <span aria-hidden className="size-1.5 rounded-full bg-forest" />}
+                        </>
+                      )}
                     </NavLink>
                   ))}
                 </div>
-                <div className="mt-2 flex items-center justify-between border-t border-line px-4 pt-3 pb-1 text-[0.68rem] tracking-[0.14em] text-muted uppercase">
+                <div className="flex items-center justify-between pt-4 text-[0.68rem] tracking-[0.14em] text-muted uppercase">
                   <span>SMK Negeri 1 Adiwerna</span>
                   <span>Botanical encyclopedia</span>
                 </div>

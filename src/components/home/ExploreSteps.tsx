@@ -26,7 +26,7 @@ export default function ExploreSteps() {
             eyebrow="How to explore GreenSpace"
             title={
               <span id="explore-steps-heading">
-                Discover. Explore. <em className="font-medium italic">Learn.</em>
+                Discover. Explore. <em className="font-medium not-italic">Learn.</em>
               </span>
             }
             description="An interactive journey through the botanical life of our school."
@@ -52,11 +52,11 @@ export default function ExploreSteps() {
                 Explore Plants
                 <ArrowUpRight aria-hidden size={16} />
               </Link>
-              <div className="relative mt-6 min-h-[11rem] flex-1 overflow-hidden rounded-[1.35rem] bg-soft">
+              <div className="relative mt-6 min-h-[11rem] flex-1 overflow-hidden rounded-xl bg-soft">
                 <ImageFrame
                   src={IMG.smallPlant}
                   alt="Illustrative photo of a small potted plant with exposed roots"
-                  wrapperClassName="absolute inset-0 rounded-[1.35rem]"
+                  wrapperClassName="absolute inset-0 rounded-xl"
                   imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                   style={{ objectPosition: 'center 48%' }}
                 />
@@ -120,11 +120,11 @@ export default function ExploreSteps() {
                 <span className={`${stepLabel} bg-soft text-forest`}>Step 03</span>
                 <ArrowChip tone="light" className="group-hover:bg-forest group-hover:text-warm" />
               </div>
-              <div className="relative mt-3.5 h-20 shrink-0 overflow-hidden rounded-[1.1rem] bg-soft sm:h-24">
+              <div className="relative mt-3.5 h-20 shrink-0 overflow-hidden rounded-lg bg-soft sm:h-24">
                 <ImageFrame
                   src={IMG.seedlings}
                   alt="Illustrative photo of young green seedlings in a propagation tray"
-                  wrapperClassName="absolute inset-0 rounded-[1.1rem]"
+                  wrapperClassName="absolute inset-0 rounded-lg"
                   imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                   style={{ objectPosition: 'center 50%' }}
                 />
@@ -154,7 +154,7 @@ export default function ExploreSteps() {
                   <ArrowChip />
                 </div>
                 <h3 className="mt-5 font-display text-[2.1rem] leading-[1.02] font-medium tracking-[-0.035em] text-white sm:text-[2.4rem]">
-                  Share your <em className="font-medium text-sage italic">experience.</em>
+                  Share your <em className="font-medium text-sage not-italic">experience.</em>
                 </h3>
                 <p className="mt-3 max-w-md text-[0.88rem] leading-6 text-soft/75">
                   Rate plants and share your experience to help build a collaborative botanical
@@ -181,7 +181,7 @@ export default function ExploreSteps() {
                   aria-hidden
                   className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(16,59,44,0.96)_0%,rgba(16,59,44,0.22)_38%,rgba(16,59,44,0.04)_100%)] md:block"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-[1.1rem] border border-white/15 bg-deep/85 px-4 py-3 backdrop-blur-md md:left-auto md:right-4">
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-deep/85 px-4 py-3 backdrop-blur-md md:left-auto md:right-4">
                   <div>
                     <p className="text-[0.58rem] font-medium tracking-[0.18em] text-sage uppercase">
                       Community notes

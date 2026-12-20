@@ -114,7 +114,7 @@ export default function SearchOverlay({
                   Search GreenSpace
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] text-forest sm:text-3xl">
-                  What would you like to <em className="font-medium italic">find?</em>
+                  What would you like to <em className="font-medium not-italic">find?</em>
                 </h2>
               </div>
               <button

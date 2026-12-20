@@ -32,7 +32,7 @@ export default function AboutIntro() {
                 imgClassName="transition-transform duration-[1600ms] ease-out group-hover:scale-[1.035]"
                 style={{ objectPosition: 'center 52%' }}
               />
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-[1.35rem] border border-white/15 bg-deep/85 p-4 text-warm backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
+              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-xl border border-white/15 bg-deep/85 p-4 text-warm backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
                 <div>
                   <p className="text-[0.6rem] font-medium tracking-[0.2em] text-sage uppercase">
                     Field note · 01
@@ -60,7 +60,7 @@ export default function AboutIntro() {
             >
               Growing knowledge
               <span className="block">
-                <em className="font-medium text-forest/75 italic">through nature.</em>
+                <em className="font-medium text-forest/75 not-italic">through nature.</em>
               </span>
             </h2>
             <p className="mt-6 max-w-xl text-[1rem] leading-8 text-muted">

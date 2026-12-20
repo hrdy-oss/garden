@@ -26,7 +26,7 @@ export const GARDEN_SPOTLIGHT: GardenSpotlightData | null = null
  */
 export const GARDEN_LOCATION: GardenLocation | null = {
   placeName: 'SMK Negeri 1 Adiwerna',
-  addressLines: ['<alamat dari sekolah>'],
+  addressLines: ['Depan Bengkel TKJ 4'],
   mapsUrl: 'https://maps.app.goo.gl/4cVPdCiJZkRWaUNeA',          // link Share biasa
   embedUrl: 'https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d359.051147795926!2d109.12521954125124!3d-6.92161273060719!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1797672105782!5m2!1sid!2sid', // Share → Embed a map → src iframe
   verifiedAt: '2026-12-19',

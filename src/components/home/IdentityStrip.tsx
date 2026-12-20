@@ -29,7 +29,7 @@ export default function IdentityStrip() {
                     'leading-tight text-forest/75',
                     item.style === 'school' &&
                       'text-[0.72rem] font-semibold tracking-[0.15em] uppercase',
-                    item.style === 'serif' && 'font-display text-[1.22rem] italic',
+                    item.style === 'serif' && 'font-display text-[1.22rem]',
                     item.style === 'caps' &&
                       'text-[0.7rem] font-medium tracking-[0.16em] uppercase',
                   )}

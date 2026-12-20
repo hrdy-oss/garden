@@ -60,7 +60,7 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="min-h-screen bg-warm lg:flex">
+    <div className="admin-legacy min-h-screen bg-warm lg:flex">
       <div className={cn('hidden shrink-0 transition-[width] duration-200 lg:block', collapsed ? 'w-[5.25rem]' : 'w-[17rem]')}>{sidebar()}</div>
       {drawerOpen && <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation"><button type="button" aria-label="Close navigation" className="absolute inset-0 bg-deep/50" onClick={() => setDrawerOpen(false)} />{sidebar(true)}</div>}
       <div className="min-w-0 flex-1">

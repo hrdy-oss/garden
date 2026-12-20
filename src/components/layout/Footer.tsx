@@ -68,14 +68,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p
-          aria-hidden
-          className="mt-16 hidden cursor-default leading-[0.72] font-display text-[clamp(4.5rem,15.5vw,13rem)] font-medium tracking-[-0.065em] whitespace-nowrap text-white/[0.05] select-none md:block"
-        >
-          GreenSpace
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-5 text-sage/75 md:flex-row md:items-start md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-5 text-sage/75 md:flex-row md:items-start md:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name} · {SITE.school}
           </p>

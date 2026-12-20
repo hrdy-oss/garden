@@ -50,7 +50,7 @@ export default function About() {
         title={
           <>
             A closer look at the{' '}
-            <em className="font-medium italic">living world around us.</em>
+            <em className="font-medium not-italic">living world around us.</em>
           </>
         }
         description="GreenSpace is a digital botanical encyclopedia and garden explorer for SMK Negeri 1 Adiwerna — a place to learn the names, needs and stories of the plants that share our school grounds."
@@ -97,7 +97,7 @@ export default function About() {
                 className="font-display text-[clamp(2.15rem,3.8vw,3.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest"
               >
                 A school garden is a{' '}
-                <em className="font-medium italic">classroom without walls.</em>
+                <em className="font-medium not-italic">classroom without walls.</em>
               </h2>
               <p className="mt-5 max-w-xl text-[0.98rem] leading-7 text-muted">
                 GreenSpace is a digital botanical encyclopedia and garden explorer created for SMK
@@ -138,7 +138,7 @@ export default function About() {
               eyebrow="What we're cultivating"
               title={
                 <span id="about-pillars-heading">
-                  Three goals guide the <em className="font-medium italic">project.</em>
+                  Three goals guide the <em className="font-medium not-italic">project.</em>
                 </span>
               }
               description="GreenSpace is more than a plant list. Each part of the site is being shaped around three simple aims."
@@ -155,7 +155,7 @@ export default function About() {
                       <span className="grid size-11 place-items-center rounded-full bg-soft text-forest">
                         <Icon aria-hidden size={19} strokeWidth={1.8} />
                       </span>
-                      <span className="font-display text-2xl leading-none font-medium text-gold italic">
+                      <span className="font-display text-2xl leading-none font-medium text-gold">
                         {pillar.number}
                       </span>
                     </div>
@@ -190,7 +190,7 @@ export default function About() {
                 <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-deep/65 px-3.5 py-2 text-[0.6rem] font-medium tracking-[0.16em] text-soft/85 uppercase backdrop-blur-md">
                   Illustrative botanical photo
                 </span>
-                <div className="absolute inset-x-4 bottom-4 rounded-[1.4rem] border border-white/15 bg-deep/70 p-5 backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-6">
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-deep/70 p-5 backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-6">
                   <p className="text-[0.6rem] font-medium tracking-[0.18em] text-sage/80 uppercase">
                     A field note
                   </p>
@@ -207,7 +207,7 @@ export default function About() {
                 id="about-school-heading"
                 className="font-display text-[clamp(2.15rem,3.8vw,3.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest"
               >
-                Rooted at <em className="font-medium italic">SMK Negeri 1 Adiwerna.</em>
+                Rooted at <em className="font-medium not-italic">SMK Negeri 1 Adiwerna.</em>
               </h2>
               <p className="mt-5 max-w-2xl text-[0.98rem] leading-7 text-muted">
                 GreenSpace is a school garden project for SMK Negeri 1 Adiwerna, a vocational high
@@ -263,7 +263,7 @@ export default function About() {
                   className="mt-5 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-white"
                 >
                   Come see what&apos;s{' '}
-                  <em className="font-medium text-sage italic">growing.</em>
+                  <em className="font-medium text-sage not-italic">growing.</em>
                 </h2>
                 <p className="mt-5 max-w-xl text-[0.97rem] leading-7 text-soft/80">
                   Start with the plant directory, read a care field guide, or wander through the

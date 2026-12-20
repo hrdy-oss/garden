@@ -22,7 +22,7 @@ export default function NotFound() {
                 404
               </p>
               <h1 className="mt-7 max-w-xl font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest">
-                This path hasn&apos;t <em className="font-medium italic">grown yet.</em>
+                This path hasn&apos;t <em className="font-medium not-italic">grown yet.</em>
               </h1>
               <p className="mt-5 max-w-lg text-[0.98rem] leading-7 text-muted">
                 The page you were looking for may have moved, or the address may be incomplete.
@@ -74,7 +74,7 @@ export default function NotFound() {
                   <circle cx="252" cy="208" r="5" fill="currentColor" />
                   <circle cx="344" cy="116" r="6" fill="currentColor" />
                 </svg>
-                <div className="absolute inset-x-6 bottom-6 rounded-[1.35rem] border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
+                <div className="absolute inset-x-6 bottom-6 rounded-xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
                   <p className="text-[0.6rem] font-medium tracking-[0.2em] text-sage uppercase">
                     Off the garden path
                   </p>

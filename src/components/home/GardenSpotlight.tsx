@@ -94,7 +94,7 @@ export default function GardenSpotlight({
                     className="mt-5 max-w-xl font-display text-[clamp(2.15rem,4.4vw,3.95rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white"
                   >
                     Explore the{' '}
-                    <em className="font-medium text-sage italic">green corners</em> of our school.
+                    <em className="font-medium text-sage not-italic">green corners</em> of our school.
                   </h2>
                   <p className="mt-5 max-w-lg text-[0.96rem] leading-7 text-soft/75">
                     Behind every garden bed is a story of careful planting, daily attention and
@@ -126,7 +126,7 @@ export default function GardenSpotlight({
                     <ul className="mt-6 divide-y divide-white/10">
                       {futureDetails.map((item) => (
                         <li key={item.number} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                          <span className="pt-0.5 font-display text-lg leading-none text-gold italic">
+                          <span className="pt-0.5 font-display text-lg leading-none text-gold">
                             {item.number}
                           </span>
                           <div>

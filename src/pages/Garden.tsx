@@ -73,7 +73,7 @@ export default function Garden() {
         eyebrow="Garden explorer"
         title={
           <>
-            Walk the garden, <em className="font-medium italic">plot by plot.</em>
+            Walk the garden, <em className="font-medium not-italic">plot by plot.</em>
           </>
         }
         description="The GreenSpace garden explorer will become a living plan of the SMK Negeri 1 Adiwerna school garden — a way to see where plants grow, how beds are arranged and what each corner needs."
@@ -122,7 +122,7 @@ export default function Garden() {
                       id="garden-map-heading"
                       className="mt-5 font-display text-[clamp(2.2rem,4.5vw,3.85rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white"
                     >
-                      A living map, <em className="font-medium italic text-sage">coming into focus.</em>
+                      A living map, <em className="font-medium not-italic text-sage">coming into focus.</em>
                     </h2>
                     <p className="mt-5 max-w-xl text-[0.97rem] leading-7 text-soft/75">
                       The garden explorer is being prepared to show real school plots — their
@@ -215,7 +215,7 @@ export default function Garden() {
               eyebrow="While the map takes shape"
               title={
                 <>
-                  There is still plenty to <em className="font-medium italic">discover.</em>
+                  There is still plenty to <em className="font-medium not-italic">discover.</em>
                 </>
               }
               description="The garden explorer is one part of GreenSpace. Explore the plant directory, care guides and botanical gallery in the meantime."
@@ -229,11 +229,11 @@ export default function Garden() {
                   to={path.to}
                   className="group flex h-full flex-col rounded-card bg-white p-3 shadow-soft transition-shadow duration-500 hover:shadow-float"
                 >
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-[1.3rem] bg-soft">
+                  <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-soft">
                     <ImageFrame
                       src={path.image}
                       alt={path.alt}
-                      wrapperClassName="absolute inset-0 rounded-[1.3rem]"
+                      wrapperClassName="absolute inset-0 rounded-xl"
                       imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                       style={{ objectPosition: path.focal }}
                     />

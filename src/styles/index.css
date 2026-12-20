@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #164B35;
-  --color-deep: #103B2C;
-  --color-sage: #A8BDA7;
-  --color-soft: #EAF1E8;
-  --color-warm: #FAFAF6;
+  --color-forest: #285A43;
+  --color-deep: #183D2D;
+  --color-sage: #A9BBA6;
+  --color-soft: #EDF2EA;
+  --color-warm: #FAFAF7;
   --color-gold: #C8A66A;
-  --color-charcoal: #252B27;
-  --color-muted: #727D74;
-  --color-line: #E3E9E1;
+  --color-charcoal: #242824;
+  --color-muted: #777D76;
+  --color-line: #E6E8E2;
 
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 
-  --radius-card: 1.75rem;
-  --radius-panel: 2.25rem;
-  --radius-hero: 2rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-hero: 1rem;
 
-  --shadow-soft: 0 18px 48px -26px rgba(16, 59, 44, 0.28);
-  --shadow-float: 0 28px 64px -24px rgba(9, 38, 27, 0.42);
+  --shadow-soft: 0 1px 2px rgba(24, 61, 45, 0.06), 0 4px 12px -6px rgba(24, 61, 45, 0.1);
+  --shadow-float: 0 12px 32px -16px rgba(24, 61, 45, 0.22);
 }
 
 @layer base {
@@ -70,6 +70,23 @@
 }
 
 @layer components {
+  /* Admin is outside the public redesign: it keeps the previous theme values. */
+  .admin-legacy {
+    --color-forest: #164B35;
+    --color-deep: #103B2C;
+    --color-sage: #A8BDA7;
+    --color-soft: #EAF1E8;
+    --color-warm: #FAFAF6;
+    --color-charcoal: #252B27;
+    --color-muted: #727D74;
+    --color-line: #E3E9E1;
+    --radius-card: 1.75rem;
+    --radius-panel: 2.25rem;
+    --radius-hero: 2rem;
+    --shadow-soft: 0 18px 48px -26px rgba(16, 59, 44, 0.28);
+    --shadow-float: 0 28px 64px -24px rgba(9, 38, 27, 0.42);
+  }
+
   body.intro-active {
     overflow: hidden;
   }

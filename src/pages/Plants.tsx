@@ -100,7 +100,7 @@ export default function Plants() {
         eyebrow="Plant directory"
         title={
           <>
-            Find your next <em className="font-medium italic">botanical curiosity.</em>
+            Find your next <em className="font-medium not-italic">botanical curiosity.</em>
           </>
         }
         description="Browse the GreenSpace plant directory by collection, or search for a species by name, family or characteristic. Each profile brings together identity, benefits and care notes."

@@ -27,7 +27,7 @@ export default function PlantCare() {
               <SectionLabel className="mb-5">Plant care</SectionLabel>
               <h1 className="font-display text-[clamp(2.6rem,5.6vw,4.9rem)] leading-[0.98] font-medium tracking-[-0.045em] text-forest">
                 Care is a way of{' '}
-                <em className="font-medium italic">paying attention.</em>
+                <em className="font-medium not-italic">paying attention.</em>
               </h1>
               <p className="mt-6 max-w-xl text-[1.02rem] leading-8 text-muted">
                 Healthy plants are rarely the result of a perfect routine. They grow from small,
@@ -86,7 +86,7 @@ export default function PlantCare() {
                 id="care-principles-heading"
                 className="font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest"
               >
-                Four habits behind <em className="font-medium italic">every guide.</em>
+                Four habits behind <em className="font-medium not-italic">every guide.</em>
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-muted sm:text-right">
@@ -102,7 +102,7 @@ export default function PlantCare() {
                 className="border-t border-forest/15 pt-5"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-display text-2xl leading-none font-medium text-gold italic">
+                  <span className="font-display text-2xl leading-none font-medium text-gold">
                     {principle.number}
                   </span>
                   <span className="text-[0.58rem] font-medium tracking-[0.18em] text-muted/80 uppercase">
@@ -130,7 +130,7 @@ export default function PlantCare() {
               eyebrow="Care field guides"
               title={
                 <span id="care-topics-heading">
-                  Four lessons the garden <em className="font-medium italic">teaches.</em>
+                  Four lessons the garden <em className="font-medium not-italic">teaches.</em>
                 </span>
               }
               description="Begin with the conditions a plant naturally expects, then adjust gently and observe how it responds. Each guide pairs a short principle with practical steps."
@@ -175,7 +175,7 @@ export default function PlantCare() {
 
                   <Reveal delay={0.06} className={cn('lg:col-span-6', reversed && 'lg:order-1')}>
                     <div className="flex items-center gap-3">
-                      <span className="font-display text-[2.1rem] leading-none font-medium text-gold italic">
+                      <span className="font-display text-[2.1rem] leading-none font-medium text-gold">
                         {topic.number}
                       </span>
                       <span aria-hidden className="h-px w-8 bg-forest/20" />
@@ -222,7 +222,7 @@ export default function PlantCare() {
                 id="quick-reference-heading"
                 className="font-display text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest"
               >
-                Different plants, <em className="font-medium italic">different rhythms.</em>
+                Different plants, <em className="font-medium not-italic">different rhythms.</em>
               </h2>
               <p className="mt-4 max-w-md text-[0.96rem] leading-7 text-muted">
                 The guides above are general principles, not a fixed schedule. Every plant carries
@@ -289,7 +289,7 @@ export default function PlantCare() {
                     className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.02] font-medium tracking-[-0.035em] text-white"
                   >
                     Put curiosity into{' '}
-                    <em className="font-medium text-sage italic">practice.</em>
+                    <em className="font-medium text-sage not-italic">practice.</em>
                   </h2>
                   <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-soft/75">
                     Meet the preview plant profiles, or wander through the botanical gallery for a

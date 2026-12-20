@@ -120,7 +120,7 @@ export default function PlantDetail() {
                 id="plant-overview-heading"
                 className="font-display text-[clamp(2rem,3.7vw,3.3rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest"
               >
-                A closer look at <em className="font-medium italic">{plant.name}.</em>
+                A closer look at <em className="font-medium not-italic">{plant.name}.</em>
               </h2>
               <p className="mt-5 max-w-2xl text-[1rem] leading-8 text-muted">{plant.description}</p>
 
@@ -143,7 +143,7 @@ export default function PlantDetail() {
               <aside className="rounded-panel bg-soft p-6 sm:p-8">
                 <SectionLabel className="mb-4">Care at a glance</SectionLabel>
                 <h3 className="font-display text-[1.9rem] leading-[1.05] font-medium tracking-[-0.03em] text-forest">
-                  What it needs to <em className="font-medium italic">thrive.</em>
+                  What it needs to <em className="font-medium not-italic">thrive.</em>
                 </h3>
                 <dl className="mt-5 divide-y divide-forest/10">
                   {careRows.map((row) => {
@@ -181,7 +181,7 @@ export default function PlantDetail() {
                   id="plant-community-heading"
                   className="font-display text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.05] font-medium tracking-[-0.035em] text-forest"
                 >
-                  Ratings are <em className="font-medium italic">taking root.</em>
+                  Ratings are <em className="font-medium not-italic">taking root.</em>
                 </h2>
                 <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-muted">
                   This preview profile has not been rated yet. Once student accounts and reviews
@@ -233,7 +233,7 @@ export default function PlantDetail() {
               eyebrow="Keep exploring"
               title={
                 <span id="related-plants-heading">
-                  More from the <em className="font-medium italic">garden.</em>
+                  More from the <em className="font-medium not-italic">garden.</em>
                 </span>
               }
               description="Continue through the preview collection with these nearby botanical profiles."
@@ -258,11 +258,11 @@ export default function PlantDetail() {
                   to={`/plants/${item.slug}`}
                   className="group block h-full rounded-card bg-white p-3 shadow-soft transition-shadow duration-500 hover:shadow-float"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.3rem] bg-soft">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-soft">
                     <ImageFrame
                       src={item.image.src}
                       alt={item.image.alt}
-                      wrapperClassName="absolute inset-0 rounded-[1.3rem]"
+                      wrapperClassName="absolute inset-0 rounded-xl"
                       imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                       style={{ objectPosition: item.image.focal ?? 'center' }}
                     />

@@ -28,7 +28,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
 
   if (!location || !mapsUrl) {
     return (
-      <div className="rounded-[1.4rem] border border-dashed border-sage/30 bg-deep/25 px-5 py-8 text-center sm:px-7 sm:py-10">
+      <div className="rounded-xl border border-dashed border-sage/30 bg-deep/25 px-5 py-8 text-center sm:px-7 sm:py-10">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-white/10 text-sage">
           <MapIcon aria-hidden size={25} strokeWidth={1.6} />
         </span>
@@ -59,7 +59,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
     <div className="flex flex-col gap-5">
       {embedUrl && (
         <div className="lg:order-first">
-          <div className="aspect-[16/10] overflow-hidden rounded-[1.4rem] border border-white/12 bg-deep/40">
+          <div className="aspect-[16/10] overflow-hidden rounded-xl border border-white/12 bg-deep/40">
             <iframe
               src={embedUrl}
               title={`Google Maps location of ${location.placeName}`}

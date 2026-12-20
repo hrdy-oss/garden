@@ -85,7 +85,7 @@ export default function Gallery() {
         eyebrow="Botanical gallery"
         title={
           <>
-            A garden, <em className="font-medium italic">in frames.</em>
+            A garden, <em className="font-medium not-italic">in frames.</em>
           </>
         }
         description="A visual field notebook of foliage, flowers, trees and quiet garden details. Pause on a frame that catches your eye, then step through the collection at your own pace."

@@ -33,7 +33,7 @@ export default function GalleryPreview() {
             eyebrow="Botanical gallery"
             title={
               <span id="gallery-preview-heading">
-                Field notes, <em className="font-medium italic">in focus.</em>
+                Field notes, <em className="font-medium not-italic">in focus.</em>
               </span>
             }
             description="A visual notebook of leaf, bloom and landscape — moments that make the botanical world worth a closer look."
