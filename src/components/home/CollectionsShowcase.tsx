@@ -106,21 +106,21 @@ export default function CollectionsShowcase() {
       <PageContainer>
         <Reveal>
           <SectionHeading
-            eyebrow="Living collections"
+            eyebrow="Koleksi tanaman"
             title={
               <span id="collections-heading">
-                Explore our <em className="font-medium not-italic">living</em> collections.
+                Koleksi <em className="font-medium not-italic">tanaman</em> kami.
               </span>
             }
-            description="Discover the plants and natural spaces that make our school environment unique."
+            description="Tanaman di taman kelas XI TKJ 2, dikelompokkan agar mudah dicari."
             aside={
               <div className="flex items-center justify-between gap-3 lg:justify-end">
                 <span className="text-[0.68rem] tracking-[0.14em] text-muted uppercase lg:mr-2">
-                  Drag to explore
+                  Geser untuk melihat
                 </span>
                 <button
                   type="button"
-                  aria-label="Previous collections"
+                  aria-label="Koleksi sebelumnya"
                   aria-controls="collections-track"
                   disabled={!canPrev}
                   onClick={() => scrollByCards(-1)}
@@ -130,7 +130,7 @@ export default function CollectionsShowcase() {
                 </button>
                 <button
                   type="button"
-                  aria-label="Next collections"
+                  aria-label="Koleksi berikutnya"
                   aria-controls="collections-track"
                   disabled={!canNext}
                   onClick={() => scrollByCards(1)}
@@ -149,7 +149,7 @@ export default function CollectionsShowcase() {
             id="collections-track"
             role="region"
             aria-roledescription="carousel"
-            aria-label="Featured living collections"
+            aria-label="Koleksi tanaman"
             tabIndex={0}
             onScroll={updateControls}
             onPointerDown={onPointerDown}
@@ -184,7 +184,7 @@ export default function CollectionsShowcase() {
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div className="flex items-start justify-between gap-4">
                     <span className="rounded-full border border-white/20 bg-deep/35 px-3 py-1.5 text-[0.62rem] font-medium tracking-[0.18em] text-soft/90 uppercase backdrop-blur-sm">
-                      0{index + 1} / Living collection
+                      0{index + 1} / Koleksi
                     </span>
                     <ArrowChip />
                   </div>
@@ -196,7 +196,7 @@ export default function CollectionsShowcase() {
                       {collection.description}
                     </p>
                     <span className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-warm px-4 text-xs font-semibold text-deep transition-colors duration-300 group-hover:bg-white">
-                      View Collection
+                      Lihat Koleksi
                       <ArrowUpRight aria-hidden size={15} />
                     </span>
                   </div>
@@ -207,8 +207,8 @@ export default function CollectionsShowcase() {
         </Reveal>
 
         <div className="mt-6 flex items-center justify-between text-[0.68rem] tracking-[0.12em] text-muted uppercase">
-          <span>Six collections, one living campus</span>
-          <span className="hidden sm:inline">Swipe, drag or use the arrows</span>
+          <span>Enam koleksi, satu taman kelas</span>
+          <span className="hidden sm:inline">Geser atau pakai tombol panah</span>
         </div>
       </PageContainer>
     </section>

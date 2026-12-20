@@ -76,7 +76,7 @@ export const Skeleton = ({ className = '' }: { className?: string }) => (
 
 export const Divider = () => <hr className="border-0 border-t border-line" />
 
-export const LoadingState = ({ label = 'Loading…' }: { label?: string }) => (
+export const LoadingState = ({ label = 'Memuat…' }: { label?: string }) => (
   <div role="status" className="flex items-center gap-2.5 py-10 text-sm text-muted">
     <Loader2 className="animate-spin" size={18} />
     {label}

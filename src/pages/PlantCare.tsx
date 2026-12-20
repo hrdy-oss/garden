@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, BookOpen, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { PageContainer } from '../components/layout/Containers'
 import PageTransition from '../components/layout/PageTransition'
 import { ArrowChip, ButtonLink, buttonStyles } from '../components/ui/Button'
@@ -9,42 +10,44 @@ import SectionHeading, { SectionLabel } from '../components/ui/SectionHeading'
 import { getCollection } from '../content/collections'
 import { IMG } from '../content/media'
 import { CARE_PRINCIPLES, CARE_TOPICS } from '../content/plantCare'
-import { PLANTS } from '../content/plants'
 import { cn } from '../lib/utils'
-
-const quickPlants = [
-  ...PLANTS.filter((plant) => plant.featured),
-  ...PLANTS.filter((plant) => !plant.featured),
-].slice(0, 4)
+import { getPublicPlants } from '../services/plants'
+import type { Plant } from '../types/content'
 
 export default function PlantCare() {
+  const [quickPlants, setQuickPlants] = useState<Plant[]>([])
+  useEffect(() => {
+    let active = true
+    getPublicPlants().then((plants) => { if (active) setQuickPlants(plants.slice(0, 4)) }).catch(() => {})
+    return () => { active = false }
+  }, [])
+
   return (
     <PageTransition>
       <section className="pb-14 pt-28 md:pb-20 md:pt-36 lg:pt-40">
         <PageContainer>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-6">
-              <SectionLabel className="mb-5">Plant care</SectionLabel>
+              <SectionLabel className="mb-5">Perawatan tanaman</SectionLabel>
               <h1 className="font-display text-[clamp(2.6rem,5.6vw,4.9rem)] leading-[0.98] font-medium tracking-[-0.045em] text-forest">
-                Care is a way of{' '}
-                <em className="font-medium not-italic">paying attention.</em>
+                Merawat itu{' '}
+                <em className="font-medium not-italic">memperhatikan.</em>
               </h1>
               <p className="mt-6 max-w-xl text-[1.02rem] leading-8 text-muted">
-                Healthy plants are rarely the result of a perfect routine. They grow from small,
-                repeated acts of observation — noticing the light across a day, feeling the soil
-                before watering, and watching new leaves unfurl.
+                Tanaman sehat bukan karena jadwal yang sempurna, tapi karena rajin diamati: cek
+                cahaya, raba tanah sebelum menyiram, dan lihat daun baru yang tumbuh.
               </p>
               <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-muted">
-                These field guides gather practical principles for the preview library. Use them
-                as a starting point, then let each plant show you what it needs.
+                Panduan ini berisi tips dasar. Mulai dari sini, lalu sesuaikan dengan kebutuhan
+                tiap tanaman.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#care-topics" className={buttonStyles({ variant: 'primary' })}>
-                  Read the field guides
+                  Baca panduan
                   <ArrowDown aria-hidden size={16} />
                 </a>
                 <ButtonLink to="/plants" variant="outline">
-                  Browse plant directory
+                  Lihat daftar tanaman
                   <ArrowUpRight aria-hidden size={16} />
                 </ButtonLink>
               </div>
@@ -54,7 +57,7 @@ export default function PlantCare() {
               <div className="relative">
                 <ImageFrame
                   src={IMG.seedlings}
-                  alt="Illustrative photo of young green seedlings growing together in a nursery tray"
+                  alt="Foto ilustrasi bibit hijau yang tumbuh bersama di wadah semai"
                   ratio="5 / 4"
                   priority
                   wrapperClassName="rounded-panel shadow-soft"
@@ -66,7 +69,7 @@ export default function PlantCare() {
                 />
                 <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-deep/70 px-4 py-2 text-[0.62rem] font-medium tracking-[0.16em] text-soft/85 uppercase backdrop-blur-md">
                   <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-                  Illustrative botanical photography
+                  Foto ilustrasi
                 </span>
               </div>
             </Reveal>
@@ -81,16 +84,16 @@ export default function PlantCare() {
         <PageContainer>
           <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
-              <SectionLabel className="mb-4">Care principles</SectionLabel>
+              <SectionLabel className="mb-4">Prinsip perawatan</SectionLabel>
               <h2
                 id="care-principles-heading"
                 className="font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest"
               >
-                Four habits behind <em className="font-medium not-italic">every guide.</em>
+                Empat kebiasaan <em className="font-medium not-italic">penting.</em>
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-muted sm:text-right">
-              Simple ideas to return to before reaching for a watering can or a trowel.
+              Ingat hal ini sebelum menyiram atau menanam.
             </p>
           </Reveal>
 
@@ -106,7 +109,7 @@ export default function PlantCare() {
                     {principle.number}
                   </span>
                   <span className="text-[0.58rem] font-medium tracking-[0.18em] text-muted/80 uppercase">
-                    Principle
+                    Prinsip
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-[1.45rem] leading-[1.1] font-medium tracking-[-0.025em] text-forest">
@@ -127,18 +130,18 @@ export default function PlantCare() {
         <PageContainer>
           <Reveal>
             <SectionHeading
-              eyebrow="Care field guides"
+              eyebrow="Panduan perawatan"
               title={
                 <span id="care-topics-heading">
-                  Four lessons the garden <em className="font-medium not-italic">teaches.</em>
+                  Empat pelajaran dari <em className="font-medium not-italic">taman.</em>
                 </span>
               }
-              description="Begin with the conditions a plant naturally expects, then adjust gently and observe how it responds. Each guide pairs a short principle with practical steps."
+              description="Kenali kebutuhan dasar tanaman, lalu amati hasilnya. Setiap panduan berisi penjelasan singkat dan langkah praktis."
               aside={
                 <div className="lg:flex lg:justify-end">
                   <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs text-muted">
                     <BookOpen aria-hidden size={14} className="text-forest" />
-                    General horticultural guidance
+                    Panduan umum
                   </span>
                 </div>
               }
@@ -168,7 +171,7 @@ export default function PlantCare() {
                         className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(7,31,22,0.6)_100%)]"
                       />
                       <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-deep/70 px-3.5 py-2 text-[0.6rem] font-medium tracking-[0.16em] text-soft/85 uppercase backdrop-blur-md">
-                        Field guide {topic.number} · Illustrative
+                        Panduan {topic.number} · Ilustrasi
                       </span>
                     </div>
                   </Reveal>
@@ -180,7 +183,7 @@ export default function PlantCare() {
                       </span>
                       <span aria-hidden className="h-px w-8 bg-forest/20" />
                       <span className="text-[0.64rem] font-semibold tracking-[0.2em] text-forest/75 uppercase">
-                        {topic.slug}
+                        {{ light: 'Cahaya', water: 'Air', soil: 'Tanah', maintenance: 'Perawatan' }[topic.slug]}
                       </span>
                     </div>
                     <h3 className="mt-4 font-display text-[clamp(2rem,3.5vw,3rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest">
@@ -217,27 +220,27 @@ export default function PlantCare() {
         <PageContainer>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
-              <SectionLabel className="mb-5">Plant quick reference</SectionLabel>
+              <SectionLabel className="mb-5">Contoh tanaman</SectionLabel>
               <h2
                 id="quick-reference-heading"
                 className="font-display text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.04] font-medium tracking-[-0.035em] text-forest"
               >
-                Different plants, <em className="font-medium not-italic">different rhythms.</em>
+                Beda tanaman, <em className="font-medium not-italic">beda kebutuhan.</em>
               </h2>
               <p className="mt-4 max-w-md text-[0.96rem] leading-7 text-muted">
-                The guides above are general principles, not a fixed schedule. Every plant carries
-                its own habits of light, water and soil — these preview profiles show how to
-                begin.
+                Panduan di atas bukan jadwal pasti. Setiap tanaman punya kebutuhan cahaya, air,
+                dan tanah sendiri. Lihat contohnya di sini.
               </p>
               <div className="mt-7">
                 <ButtonLink to="/plants" variant="outline">
-                  Browse plant directory
+                  Lihat daftar tanaman
                   <ArrowUpRight aria-hidden size={16} />
                 </ButtonLink>
               </div>
             </Reveal>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+              {quickPlants.length === 0 && <p className="self-center rounded-2xl border border-line bg-white p-5 text-sm leading-6 text-muted">Belum ada tanaman yang ditambahkan admin.</p>}
               {quickPlants.map((plant, index) => (
                 <Reveal key={plant.slug} delay={index * 0.05} className="h-full">
                   <Link
@@ -283,26 +286,26 @@ export default function PlantCare() {
               />
               <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
                 <div className="max-w-2xl">
-                  <SectionLabel tone="light">Keep growing</SectionLabel>
+                  <SectionLabel tone="light">Terus belajar</SectionLabel>
                   <h2
                     id="care-cta-heading"
                     className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.02] font-medium tracking-[-0.035em] text-white"
                   >
-                    Put curiosity into{' '}
-                    <em className="font-medium text-sage not-italic">practice.</em>
+                    Ayo langsung{' '}
+                    <em className="font-medium text-sage not-italic">praktik.</em>
                   </h2>
                   <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-soft/75">
-                    Meet the preview plant profiles, or wander through the botanical gallery for a
-                    closer look at leaves, blooms and garden details.
+                    Kenali tanaman satu per satu, atau lihat galeri foto daun, bunga, dan detail
+                    taman.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <ButtonLink to="/plants" variant="light">
-                    Explore plants
+                    Lihat tanaman
                     <ArrowUpRight aria-hidden size={16} />
                   </ButtonLink>
                   <ButtonLink to="/gallery" variant="ghost">
-                    Visit gallery
+                    Buka galeri
                   </ButtonLink>
                 </div>
               </div>

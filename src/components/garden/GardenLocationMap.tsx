@@ -33,10 +33,10 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
           <MapIcon aria-hidden size={25} strokeWidth={1.6} />
         </span>
         <p className="mt-5 font-display text-[1.75rem] leading-[1.08] font-medium tracking-[-0.03em] text-white">
-          Garden location awaiting verification.
+          Lokasi taman menunggu verifikasi.
         </p>
         <p className="mx-auto mt-3 max-w-xs text-xs leading-6 text-soft/65">
-          The school has not published a verified garden address yet.
+          Alamat taman belum dikonfirmasi oleh sekolah.
         </p>
       </div>
     )
@@ -49,9 +49,9 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(addressText)
-      setCopyStatus('Address copied.')
+      setCopyStatus('Alamat disalin.')
     } catch {
-      setCopyStatus('Copy is unavailable here. Select the address above to copy it manually.')
+      setCopyStatus('Tidak bisa menyalin otomatis. Pilih alamat di atas lalu salin manual.')
     }
   }
 
@@ -62,16 +62,16 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
           <div className="aspect-[16/10] overflow-hidden rounded-xl border border-white/12 bg-deep/40">
             <iframe
               src={embedUrl}
-              title={`Google Maps location of ${location.placeName}`}
+              title={`Lokasi ${location.placeName} di Google Maps`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="size-full border-0"
             />
           </div>
           <p className="mt-2 text-[0.7rem] leading-5 text-soft/60">
-            Map not loading?{' '}
+            Peta tidak muncul?{' '}
             <a href={mapsUrl} {...external} className="underline underline-offset-2 hover:text-white">
-              Open the location in Google Maps.
+              Buka lokasi di Google Maps.
             </a>
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
       <div className="order-first lg:order-none">
         <p className="inline-flex items-center gap-2 text-[0.6rem] font-medium tracking-[0.18em] text-sage uppercase">
           <MapPin aria-hidden size={13} />
-          Garden location
+          Lokasi taman
         </p>
         <address className="mt-2 break-words not-italic">
           <span className="block font-display text-[1.45rem] leading-tight font-medium text-white">
@@ -95,7 +95,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
 
         <div className="mt-4 flex flex-wrap gap-2.5">
           <a href={mapsUrl} {...external} className={buttonStyles({ variant: 'light', size: 'sm' })}>
-            Open in Google Maps
+            Buka di Google Maps
             <ExternalLink aria-hidden size={15} />
           </a>
           {directionsUrl && (
@@ -104,7 +104,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
               {...external}
               className={buttonStyles({ variant: 'ghost', size: 'sm' })}
             >
-              Get directions
+              Petunjuk arah
               <Navigation aria-hidden size={15} />
             </a>
           )}
@@ -113,8 +113,8 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
             onClick={copyAddress}
             className={buttonStyles({ variant: 'ghost', size: 'sm' })}
           >
-            Copy address
-            {copyStatus === 'Address copied.' ? (
+            Salin alamat
+            {copyStatus === 'Alamat disalin.' ? (
               <Check aria-hidden size={15} />
             ) : (
               <Copy aria-hidden size={15} />
@@ -126,7 +126,7 @@ export default function GardenLocationMap({ location }: { location: GardenLocati
         </p>
 
         <p className="mt-1 text-xs leading-5 text-soft/65">
-          <span className="font-semibold text-sage">Verified location</span> ·{' '}
+          <span className="font-semibold text-sage">Lokasi terverifikasi</span> ·{' '}
           <time dateTime={location.verifiedAt}>{location.verifiedAt}</time>
           {location.sourceNote && <> · {location.sourceNote}</>}
         </p>

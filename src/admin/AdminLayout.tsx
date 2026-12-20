@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { ArrowLeftFromLine, ArrowRightFromLine, ChevronDown, ExternalLink, Flower2, LayoutDashboard, Leaf, LogOut, Menu, Sprout, UserRound, X } from 'lucide-react'
+import { ArrowLeftFromLine, ArrowRightFromLine, ChevronDown, ExternalLink, Flower2, Images, LayoutDashboard, Leaf, LogOut, Menu, Sprout, UserRound, X } from 'lucide-react'
 import { useAdminAuth } from './auth'
 import { cn } from '../lib/utils'
 
@@ -8,6 +8,7 @@ const items = [
   { to: '/admin/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/admin/plants', label: 'Plants', icon: Leaf },
   { to: '/admin/garden-condition', label: 'Garden condition', icon: Flower2 },
+  { to: '/admin/gallery', label: 'Gallery', icon: Images },
 ]
 
 export default function AdminLayout() {

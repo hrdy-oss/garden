@@ -29,7 +29,7 @@ function HeroStatsCard({ stats, className = '' }: { stats: HomeStats | null; cla
   return (
     <motion.aside
       variants={child}
-      aria-label="GreenSpace at a glance"
+      aria-label="Sekilas tentang GreenSpace"
       className={cn(
         'w-full max-w-sm rounded-xl border border-white/15 bg-deep/80 p-4 text-warm shadow-float backdrop-blur-md sm:p-5 xl:max-w-[20rem]',
         className,
@@ -38,24 +38,24 @@ function HeroStatsCard({ stats, className = '' }: { stats: HomeStats | null; cla
       {stats ? (
         <>
           <p className="text-[0.62rem] font-medium tracking-[0.2em] text-sage uppercase">
-            From the archive
+            Dari arsip
           </p>
           <dl className="mt-4 grid grid-cols-2 gap-4">
             <div>
-              <dt className="text-[0.68rem] text-soft/65">Registered plants</dt>
+              <dt className="text-[0.68rem] text-soft/65">Tanaman terdata</dt>
               <dd className="mt-1 font-display text-4xl leading-none font-medium">
                 {formatNumber(stats.totalPlants)}
               </dd>
             </div>
             <div>
-              <dt className="text-[0.68rem] text-soft/65">Garden plots</dt>
+              <dt className="text-[0.68rem] text-soft/65">Petak taman</dt>
               <dd className="mt-1 font-display text-4xl leading-none font-medium">
                 {formatNumber(stats.totalPlots)}
               </dd>
             </div>
           </dl>
           <p className="mt-4 border-t border-white/10 pt-3.5 text-xs leading-5 text-soft/80">
-            Featured collection · <span className="text-warm">{stats.featuredCollection}</span>
+            Koleksi unggulan · <span className="text-warm">{stats.featuredCollection}</span>
           </p>
         </>
       ) : (
@@ -78,15 +78,15 @@ function HeroStatsCard({ stats, className = '' }: { stats: HomeStats | null; cla
             </div>
             <div>
               <p className="text-[0.62rem] font-medium tracking-[0.2em] text-sage uppercase">
-                Growing archive
+                Taman Kelas XI TKJ 2
               </p>
               <p className="mt-1 font-display text-[1.3rem] leading-[1.1] font-medium">
-                A living classroom.
+                Kelas yang hidup.
               </p>
             </div>
           </div>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-white/10 pt-4 text-[0.72rem] text-soft/80">
-            {['Plant directory', 'Garden explorer', 'Care library'].map((label) => (
+            {['Daftar tanaman', 'Jelajah taman', 'Tips perawatan'].map((label) => (
               <li key={label} className="flex items-center gap-2">
                 <span aria-hidden className="size-1 rounded-full bg-sage" />
                 {label}
@@ -96,7 +96,7 @@ function HeroStatsCard({ stats, className = '' }: { stats: HomeStats | null; cla
         </>
       )}
       <p className="mt-4 text-[0.6rem] leading-4 tracking-[0.04em] text-soft/45">
-        Illustrative botanical imagery · official school photography pending
+        Foto masih ilustrasi · foto asli taman segera hadir
       </p>
     </motion.aside>
   )
@@ -109,7 +109,7 @@ export default function Hero() {
         <div className="hero-frame relative isolate flex overflow-hidden rounded-xl bg-deep sm:rounded-2xl">
           <ImageFrame
             src={IMG.gardenPath}
-            alt="Illustrative botanical garden with a curved path framed by flowering plants and greenery"
+            alt="Foto ilustrasi taman dengan jalan setapak di antara bunga dan tanaman hijau"
             priority
             wrapperClassName="absolute inset-0 -z-20 rounded-none"
             imgClassName="scale-[1.01] object-cover transition-transform duration-[2200ms] ease-out"
@@ -128,7 +128,7 @@ export default function Hero() {
                 <motion.div variants={child}>
                   <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-[0.63rem] font-medium tracking-[0.18em] text-soft uppercase backdrop-blur-sm sm:text-[0.68rem]">
                     <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-                    SMK Negeri 1 Adiwerna · Botanical Encyclopedia
+                    XI TKJ 2 · SMK Negeri 1 Adiwerna
                   </p>
                 </motion.div>
 
@@ -137,10 +137,10 @@ export default function Hero() {
                   variants={child}
                   className="mt-5 font-display text-[clamp(2.65rem,7.2vw,5.95rem)] leading-[0.95] font-medium tracking-[-0.045em] text-white"
                 >
-                  Discover the{' '}
+                  Taman hijau{' '}
                   <span className="block">
-                    beauty of{' '}
-                    <em className="font-medium text-sage not-italic">nature.</em>
+                    kelas{' '}
+                    <em className="font-medium text-sage not-italic">XI TKJ 2.</em>
                   </span>
                 </motion.h1>
 
@@ -148,13 +148,13 @@ export default function Hero() {
                   variants={child}
                   className="mt-5 max-w-xl text-[0.96rem] leading-7 text-soft/85 sm:text-[1.05rem] sm:leading-8"
                 >
-                  Explore the botanical diversity of SMK Negeri 1 Adiwerna. Discover our plant
-                  collections, explore garden spaces, and learn how nature grows within our school.
+                  Kenali tanaman di taman kelas kami, lihat cara merawatnya, dan belajar langsung
+                  dari alam di SMK Negeri 1 Adiwerna.
                 </motion.p>
 
                 <motion.div variants={child} className="mt-7 flex flex-wrap items-center gap-3">
                   <ButtonLink to="/plants" variant="light" className="group">
-                    Explore Plants
+                    Lihat Tanaman
                     <ArrowUpRight
                       aria-hidden
                       size={17}
@@ -162,7 +162,7 @@ export default function Hero() {
                     />
                   </ButtonLink>
                   <ButtonLink to="/garden" variant="ghost">
-                    Discover Our Garden
+                    Jelajahi Taman
                     <ArrowRight aria-hidden size={16} />
                   </ButtonLink>
                 </motion.div>

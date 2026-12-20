@@ -4,7 +4,7 @@ compatibility_date = "2026-12-19"
 
 [vars]
 # Set the production frontend origin before deploying.
-FRONTEND_ORIGIN = "https://garden-iota.vercel.app"
+FRONTEND_ORIGINS = "https://garden-iota.vercel.app,http://localhost:5173"
 
 [[d1_databases]]
 binding = "DB"

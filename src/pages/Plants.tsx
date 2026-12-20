@@ -12,8 +12,9 @@ import Button from '../components/ui/Button'
 import { EmptyState, SearchInput } from '../components/ui'
 import Reveal from '../components/ui/Reveal'
 import { COLLECTIONS } from '../content/collections'
-import { PLANTS } from '../content/plants'
 import { cn } from '../lib/utils'
+import { getPublicPlants } from '../services/plants'
+import type { Plant } from '../types/content'
 
 const INITIAL_VISIBLE = 6
 const LOAD_STEP = 6
@@ -26,6 +27,18 @@ export default function Plants() {
 
   const [query, setQuery] = useState(urlQuery)
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE)
+  const [plants, setPlants] = useState<Plant[]>([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    getPublicPlants()
+      .then((items) => { if (active) setPlants(items) })
+      .catch(() => { if (active) setLoadError('Daftar tanaman belum dapat dimuat.') })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
 
   useEffect(() => {
     setQuery(urlQuery)
@@ -55,7 +68,7 @@ export default function Plants() {
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    return PLANTS.filter((plant) => {
+    return plants.filter((plant) => {
       const matchesCategory = activeCategory === 'all' || plant.category === activeCategory
       if (!matchesCategory) return false
       if (!needle) return true
@@ -71,7 +84,7 @@ export default function Plants() {
         .toLowerCase()
       return haystack.includes(needle)
     })
-  }, [query, activeCategory])
+  }, [plants, query, activeCategory])
 
   const visible = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
@@ -97,43 +110,37 @@ export default function Plants() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Plant directory"
+        eyebrow="Daftar tanaman"
         title={
           <>
-            Find your next <em className="font-medium not-italic">botanical curiosity.</em>
+            Cari tanaman <em className="font-medium not-italic">favoritmu.</em>
           </>
         }
-        description="Browse the GreenSpace plant directory by collection, or search for a species by name, family or characteristic. Each profile brings together identity, benefits and care notes."
-        aside={
-          <p className="rounded-2xl border border-line bg-white px-4 py-3 text-xs leading-5 text-muted">
-            <span className="font-semibold text-forest">Preview catalogue.</span> Official school
-            plant records are not connected yet, so the profiles below are illustrative
-            horticultural references.
-          </p>
-        }
+        description="Pilih koleksi atau cari tanaman berdasarkan nama, famili, atau manfaatnya. Setiap profil berisi info singkat, manfaat, dan cara merawat."
+      
       />
 
-      <section aria-label="Plant directory controls and results" className="pb-20 md:pb-28 lg:pb-32">
+      <section aria-label="Pencarian dan daftar tanaman" className="pb-20 md:pb-28 lg:pb-32">
         <PageContainer>
           <Reveal>
             <div className="rounded-panel border border-line bg-white p-3 shadow-soft sm:p-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                 <div className="lg:w-[22rem] lg:shrink-0">
                   <label htmlFor="plant-search" className="sr-only">
-                    Search plants
+                    Cari tanaman
                   </label>
                   <SearchInput
                     id="plant-search"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search plants, family or benefits…"
+                    placeholder="Cari nama, famili, atau manfaat…"
                     autoComplete="off"
                   />
                 </div>
                 <div
                   className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 lg:flex-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
                   role="group"
-                  aria-label="Filter by collection"
+                  aria-label="Saring berdasarkan koleksi"
                 >
                   <button
                     type="button"
@@ -146,14 +153,14 @@ export default function Plants() {
                         : 'border border-line bg-white text-charcoal/75 hover:border-forest/25 hover:bg-soft/60 hover:text-forest',
                     )}
                   >
-                    All plants
+                    Semua
                   </button>
                   {COLLECTIONS.map((collection) => (
                     <button
                       key={collection.slug}
                       type="button"
                       aria-pressed={activeCategory === collection.slug}
-                      aria-label={`Filter by ${collection.name}`}
+                      aria-label={`Saring: ${collection.name}`}
                       onClick={() => chooseCategory(collection.slug)}
                       className={cn(
                         'min-h-10 shrink-0 rounded-full px-4 text-xs font-medium whitespace-nowrap transition-colors duration-200',
@@ -172,13 +179,12 @@ export default function Plants() {
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <p aria-live="polite" className="text-xs tracking-[0.04em] text-muted">
-              Showing <span className="font-semibold text-forest">{visible.length}</span> of{' '}
-              <span className="font-semibold text-forest">{filtered.length}</span> preview{' '}
-              {filtered.length === 1 ? 'profile' : 'profiles'}
+              Menampilkan <span className="font-semibold text-forest">{visible.length}</span> dari{' '}
+              <span className="font-semibold text-forest">{filtered.length}</span> tanaman
               {activeCategory !== 'all' && (
                 <>
                   {' '}
-                  in{' '}
+                  di{' '}
                   <span className="text-charcoal">
                     {COLLECTIONS.find((item) => item.slug === activeCategory)?.name}
                   </span>
@@ -191,12 +197,16 @@ export default function Plants() {
                 onClick={clearFilters}
                 className="text-xs font-medium text-forest underline decoration-forest/30 underline-offset-4 transition-colors hover:decoration-forest"
               >
-                Clear search & filters
+                Hapus pencarian
               </button>
             )}
           </div>
 
-          {visible.length > 0 ? (
+          {loading ? (
+            <p className="mt-8 rounded-2xl border border-line bg-white p-6 text-sm text-muted" role="status">Memuat daftar tanaman...</p>
+          ) : loadError ? (
+            <p className="mt-8 rounded-2xl border border-red-200 bg-white p-6 text-sm text-red-800" role="alert">{loadError}</p>
+          ) : visible.length > 0 ? (
             <>
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-12 lg:auto-rows-[29rem] xl:auto-rows-[30rem]">
                 {visible.map((plant, index) => {
@@ -219,32 +229,27 @@ export default function Plants() {
                     variant="outline"
                     onClick={() => setVisibleCount((count) => count + LOAD_STEP)}
                   >
-                    Show more plants
+                    Tampilkan lagi
                     <ChevronDown aria-hidden size={16} />
                   </Button>
                 ) : (
                   <p className="text-xs tracking-[0.04em] text-muted">
-                    All {filtered.length} preview {filtered.length === 1 ? 'profile' : 'profiles'}{' '}
-                    shown.
+                    Semua {filtered.length} tanaman sudah ditampilkan.
                   </p>
                 )}
                 {filtered.length > 0 && (
-                  <p className="max-w-lg text-center text-[0.7rem] leading-5 text-muted/80">
-                    Preview profiles use general horticultural information and illustrative
-                    photography. Official school records and images will replace them when
-                    connected.
-                  </p>
+                  <p className="max-w-lg text-center text-[0.7rem] leading-5 text-muted/80">Informasi tanaman dikelola admin.</p>
                 )}
               </div>
             </>
           ) : (
             <EmptyState
               className="mt-6"
-              title="No plants match that search."
-              description="Try a common name, a scientific name, or clear the filters to see the full preview collection."
+              title={plants.length ? 'Tanaman tidak ditemukan.' : 'Belum ada tanaman.'}
+              description={plants.length ? 'Coba nama lain atau nama ilmiahnya, atau hapus pencarian untuk melihat semua tanaman.' : 'Tanaman akan muncul setelah ditambahkan melalui halaman admin.'}
               action={
                 <Button variant="primary" size="sm" onClick={clearFilters}>
-                  Clear search & filters
+                  Hapus pencarian
                 </Button>
               }
             />

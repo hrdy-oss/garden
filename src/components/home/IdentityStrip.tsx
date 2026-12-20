@@ -5,7 +5,7 @@ import { PageContainer } from '../layout/Containers'
 
 export default function IdentityStrip() {
   return (
-    <section aria-label="GreenSpace school identity" className="bg-warm">
+    <section aria-label="Identitas GreenSpace" className="bg-warm">
       <PageContainer className="pt-7 pb-2 sm:pt-9">
         <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory overflow-x-auto border-y border-line px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {IDENTITY_STRIP.map((item, index) => (

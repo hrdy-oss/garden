@@ -23,7 +23,7 @@ export default function ImageFrame({
   wrapperClassName,
   imgClassName,
   priority = false,
-  fallbackLabel = 'Botanical image',
+  fallbackLabel = 'Gambar tanaman',
   className,
   style,
   ...rest

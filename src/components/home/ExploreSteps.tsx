@@ -23,13 +23,13 @@ export default function ExploreSteps() {
       <PageContainer>
         <Reveal>
           <SectionHeading
-            eyebrow="How to explore GreenSpace"
+            eyebrow="Cara memakai GreenSpace"
             title={
               <span id="explore-steps-heading">
-                Discover. Explore. <em className="font-medium not-italic">Learn.</em>
+                Kenali. Jelajahi. <em className="font-medium not-italic">Pelajari.</em>
               </span>
             }
-            description="An interactive journey through the botanical life of our school."
+            description="Empat langkah mudah mengenal taman hijau kelas kami."
           />
         </Reveal>
 
@@ -38,24 +38,23 @@ export default function ExploreSteps() {
           <Reveal className="md:row-span-2 lg:col-span-4 lg:row-span-2">
             <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-warm p-5 shadow-soft transition-shadow duration-500 hover:shadow-float sm:p-6 md:p-7">
               <div className="flex items-start justify-between gap-4">
-                <span className={`${stepLabel} bg-soft text-forest`}>Step 01</span>
+                <span className={`${stepLabel} bg-soft text-forest`}>Langkah 01</span>
                 <ArrowChip tone="light" className="group-hover:bg-forest group-hover:text-warm" />
               </div>
               <h3 className="mt-5 font-display text-[2.1rem] leading-[1.02] font-medium tracking-[-0.035em] text-forest md:text-[2.4rem]">
-                Discover plants.
+                Kenali tanaman.
               </h3>
               <p className="mt-3 max-w-sm text-[0.9rem] leading-6 text-muted">
-                Explore our botanical directory and discover plant characteristics, scientific
-                names, and their benefits.
+                Lihat daftar tanaman lengkap dengan ciri, nama ilmiah, dan manfaatnya.
               </p>
               <Link to="/plants" className={ctaLight}>
-                Explore Plants
+                Lihat Tanaman
                 <ArrowUpRight aria-hidden size={16} />
               </Link>
               <div className="relative mt-6 min-h-[11rem] flex-1 overflow-hidden rounded-xl bg-soft">
                 <ImageFrame
                   src={IMG.smallPlant}
-                  alt="Illustrative photo of a small potted plant with exposed roots"
+                  alt="Foto ilustrasi tanaman kecil dengan akar terlihat"
                   wrapperClassName="absolute inset-0 rounded-xl"
                   imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                   style={{ objectPosition: 'center 48%' }}
@@ -69,21 +68,21 @@ export default function ExploreSteps() {
             <article className="group relative flex h-full min-h-[20rem] flex-col overflow-hidden rounded-card bg-forest p-5 text-warm shadow-soft transition-shadow duration-500 hover:shadow-float sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <span className={`${stepLabel} bg-white/10 text-soft ring-1 ring-white/15`}>
-                  Step 02
+                  Langkah 02
                 </span>
                 <ArrowChip />
               </div>
               <h3 className="mt-5 font-display text-[2rem] leading-[1.02] font-medium tracking-[-0.035em] text-white sm:text-[2.15rem]">
-                Explore garden spaces.
+                Jelajahi taman.
               </h3>
               <p className="mt-2.5 max-w-sm text-[0.86rem] leading-6 text-soft/75">
-                Navigate the school&apos;s garden map and discover the different planting areas.
+                Lihat lokasi taman kelas dan petak-petak tanamannya.
               </p>
               <Link
                 to="/garden"
                 className="relative z-10 mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-soft after:absolute after:inset-0 after:z-20 hover:text-white"
               >
-                Explore Garden
+                Lihat Taman
                 <ArrowUpRight aria-hidden size={16} />
               </Link>
 
@@ -117,27 +116,26 @@ export default function ExploreSteps() {
           <Reveal delay={0.12} className="lg:col-span-4">
             <article className="group relative flex h-full flex-col overflow-hidden rounded-card bg-warm p-5 shadow-soft transition-shadow duration-500 hover:shadow-float">
               <div className="flex items-start justify-between gap-4">
-                <span className={`${stepLabel} bg-soft text-forest`}>Step 03</span>
+                <span className={`${stepLabel} bg-soft text-forest`}>Langkah 03</span>
                 <ArrowChip tone="light" className="group-hover:bg-forest group-hover:text-warm" />
               </div>
               <div className="relative mt-3.5 h-20 shrink-0 overflow-hidden rounded-lg bg-soft sm:h-24">
                 <ImageFrame
                   src={IMG.seedlings}
-                  alt="Illustrative photo of young green seedlings in a propagation tray"
+                  alt="Foto ilustrasi bibit hijau di wadah semai"
                   wrapperClassName="absolute inset-0 rounded-lg"
                   imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                   style={{ objectPosition: 'center 50%' }}
                 />
               </div>
               <h3 className="mt-3 font-display text-[1.7rem] leading-[1.03] font-medium tracking-[-0.03em] text-forest">
-                Learn plant care.
+                Pelajari perawatan.
               </h3>
               <p className="mt-1.5 text-[0.8rem] leading-[1.4rem] text-muted">
-                Understand the sunlight, watering, soil, and maintenance requirements of different
-                plants.
+                Pahami kebutuhan cahaya, air, tanah, dan perawatan tiap tanaman.
               </p>
               <Link to="/plant-care" className={ctaLight}>
-                Learn More
+                Selengkapnya
                 <ArrowUpRight aria-hidden size={15} />
               </Link>
             </article>
@@ -149,22 +147,21 @@ export default function ExploreSteps() {
               <div className="relative z-10 flex flex-col p-5 sm:p-7 lg:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <span className={`${stepLabel} bg-white/10 text-soft ring-1 ring-white/15`}>
-                    Step 04
+                    Langkah 04
                   </span>
                   <ArrowChip />
                 </div>
                 <h3 className="mt-5 font-display text-[2.1rem] leading-[1.02] font-medium tracking-[-0.035em] text-white sm:text-[2.4rem]">
-                  Share your <em className="font-medium text-sage not-italic">experience.</em>
+                  Bagikan <em className="font-medium text-sage not-italic">pengalamanmu.</em>
                 </h3>
                 <p className="mt-3 max-w-md text-[0.88rem] leading-6 text-soft/75">
-                  Rate plants and share your experience to help build a collaborative botanical
-                  community.
+                  Beri nilai dan cerita tentang tanaman agar semua bisa belajar bersama.
                 </p>
                 <Link
                   to="/plants"
                   className="relative z-10 mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-warm after:absolute after:inset-0 after:z-20 hover:text-white"
                 >
-                  Share Experience
+                  Bagikan Cerita
                   <ArrowUpRight aria-hidden size={16} />
                 </Link>
               </div>
@@ -172,7 +169,7 @@ export default function ExploreSteps() {
               <div className="relative min-h-[13rem] overflow-hidden md:min-h-0">
                 <ImageFrame
                   src={IMG.soilScoop}
-                  alt="Illustrative photo of a trowel in dark soil during planting"
+                  alt="Foto ilustrasi sekop kecil di tanah saat menanam"
                   wrapperClassName="absolute inset-0"
                   imgClassName="transition-transform duration-[1500ms] ease-out group-hover:scale-[1.05]"
                   style={{ objectPosition: 'center 55%' }}
@@ -184,10 +181,10 @@ export default function ExploreSteps() {
                 <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-deep/85 px-4 py-3 backdrop-blur-md md:left-auto md:right-4">
                   <div>
                     <p className="text-[0.58rem] font-medium tracking-[0.18em] text-sage uppercase">
-                      Community notes
+                      Catatan bersama
                     </p>
                     <p className="mt-0.5 text-[0.72rem] leading-4 text-soft/80">
-                      Ratings open with student accounts
+                      Penilaian dibuka untuk akun siswa
                     </p>
                   </div>
                   <span aria-hidden className="flex shrink-0 gap-0.5 text-gold">

@@ -12,56 +12,56 @@ const pillars = [
   {
     number: '01',
     icon: BookOpen,
-    title: 'Make botany approachable',
-    text: 'Clear plant profiles connect common names, scientific names, families and practical care notes in one calm, readable place.',
+    title: 'Belajar tanaman jadi mudah',
+    text: 'Nama umum, nama ilmiah, famili, dan cara merawat ada di satu tempat yang mudah dibaca.',
   },
   {
     number: '02',
     icon: Map,
-    title: 'Map the garden honestly',
-    text: 'The garden explorer will show real plots and plantings only when verified school records and an official layout are available.',
+    title: 'Peta taman yang jujur',
+    text: 'Petak dan tanaman hanya ditampilkan jika datanya sudah benar dan terverifikasi.',
   },
   {
     number: '03',
     icon: Compass,
-    title: 'Share what the school grows',
-    text: 'GreenSpace is building a living record of the school garden and the curiosity it inspires — with official images and records added as they are verified.',
+    title: 'Berbagi hasil taman kelas',
+    text: 'GreenSpace mencatat perkembangan taman kelas XI TKJ 2. Foto dan data asli ditambahkan setelah dicek.',
   },
 ]
 
 const statusNotes = [
-  { label: 'Project stage', value: 'Phase 1 · Public preview' },
-  { label: 'Frontend experience', value: 'In development' },
-  { label: 'Official records & imagery', value: 'Pending verification' },
+  { label: 'Tahap proyek', value: 'Tahap 1 · Pratinjau' },
+  { label: 'Tampilan website', value: 'Sedang dikembangkan' },
+  { label: 'Data & foto asli', value: 'Menunggu verifikasi' },
 ]
 
 const schoolDetails = [
-  { label: 'School', value: 'SMK Negeri 1 Adiwerna' },
-  { label: 'Location', value: 'Adiwerna, Central Java, Indonesia' },
-  { label: 'Project', value: 'GreenSpace — botanical encyclopedia & garden explorer' },
-  { label: 'Current stage', value: 'Phase 1 public preview' },
+  { label: 'Sekolah', value: 'SMK Negeri 1 Adiwerna' },
+  { label: 'Kelas', value: 'XI TKJ 2' },
+  { label: 'Lokasi taman', value: 'Depan Bengkel TKJ 4' },
+  { label: 'Tahap', value: 'Tahap 1 · Pratinjau' },
 ]
 
 export default function About() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="About GreenSpace"
+        eyebrow="Tentang GreenSpace"
         title={
           <>
-            A closer look at the{' '}
-            <em className="font-medium not-italic">living world around us.</em>
+            Taman hijau{' '}
+            <em className="font-medium not-italic">kelas XI TKJ 2.</em>
           </>
         }
-        description="GreenSpace is a digital botanical encyclopedia and garden explorer for SMK Negeri 1 Adiwerna — a place to learn the names, needs and stories of the plants that share our school grounds."
+        description="GreenSpace adalah ensiklopedia digital taman hijau kelas XI TKJ 2, SMK Negeri 1 Adiwerna. Tempat mengenal nama, kebutuhan, dan cerita tanaman di taman kami."
         aside={
           <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 text-xs text-muted">
             <span className="inline-flex items-center gap-2 font-semibold text-forest">
               <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-              Public preview
+              Pratinjau
             </span>
             <span className="text-muted/70">·</span>
-            <span>Phase 1 interface</span>
+            <span>Tahap 1</span>
           </div>
         }
       />
@@ -73,7 +73,7 @@ export default function About() {
               <div className="relative">
                 <ImageFrame
                   src={IMG.gardenPath}
-                  alt="Illustrative photo of a garden path bordered by green plants"
+                  alt="Foto ilustrasi jalan setapak di taman dengan tanaman hijau"
                   ratio="4 / 5"
                   priority
                   wrapperClassName="rounded-panel shadow-soft"
@@ -85,29 +85,27 @@ export default function About() {
                 />
                 <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-deep/70 px-4 py-2 text-[0.62rem] font-medium tracking-[0.16em] text-soft/85 uppercase backdrop-blur-md">
                   <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-                  Illustrative botanical image
+                  Foto ilustrasi
                 </span>
               </div>
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <SectionLabel className="mb-5">Why GreenSpace</SectionLabel>
+              <SectionLabel className="mb-5">Kenapa GreenSpace</SectionLabel>
               <h2
                 id="about-purpose-heading"
                 className="font-display text-[clamp(2.15rem,3.8vw,3.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest"
               >
-                A school garden is a{' '}
-                <em className="font-medium not-italic">classroom without walls.</em>
+                Taman adalah{' '}
+                <em className="font-medium not-italic">kelas tanpa dinding.</em>
               </h2>
               <p className="mt-5 max-w-xl text-[0.98rem] leading-7 text-muted">
-                GreenSpace is a digital botanical encyclopedia and garden explorer created for SMK
-                Negeri 1 Adiwerna. Its purpose is simple: make the plants and garden spaces around
-                the school easier to notice, name and understand.
+                GreenSpace dibuat oleh kelas XI TKJ 2 agar tanaman di taman kelas kami lebih mudah
+                dikenali, diberi nama, dan dipahami.
               </p>
               <p className="mt-4 max-w-xl text-[0.98rem] leading-7 text-muted">
-                The project brings plant profiles, care notes and a visual gallery into one calm,
-                accessible space. It is being built in phases, so the public experience can grow
-                alongside the real school garden rather than ahead of it.
+                Isinya profil tanaman, tips perawatan, dan galeri foto. Website ini dibangun
+                bertahap, tumbuh bersama taman kelas kami.
               </p>
 
               <dl className="mt-8 border-t border-line">
@@ -135,13 +133,13 @@ export default function About() {
         <PageContainer>
           <Reveal>
             <SectionHeading
-              eyebrow="What we're cultivating"
+              eyebrow="Tujuan kami"
               title={
                 <span id="about-pillars-heading">
-                  Three goals guide the <em className="font-medium not-italic">project.</em>
+                  Tiga tujuan <em className="font-medium not-italic">utama.</em>
                 </span>
               }
-              description="GreenSpace is more than a plant list. Each part of the site is being shaped around three simple aims."
+              description="GreenSpace bukan sekadar daftar tanaman. Ada tiga hal yang ingin kami capai."
             />
           </Reveal>
 
@@ -178,7 +176,7 @@ export default function About() {
               <div className="relative">
                 <ImageFrame
                   src={IMG.greenhouseLeaves}
-                  alt="Illustrative photo of dense tropical foliage reaching toward the light"
+                  alt="Foto ilustrasi daun tropis lebat yang tumbuh ke arah cahaya"
                   ratio="4 / 5"
                   wrapperClassName="rounded-panel shadow-soft"
                   style={{ objectPosition: 'center 50%' }}
@@ -188,37 +186,35 @@ export default function About() {
                   className="pointer-events-none absolute inset-0 rounded-panel bg-[linear-gradient(180deg,rgba(7,31,22,0.05)_30%,rgba(7,31,22,0.6)_100%)]"
                 />
                 <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-deep/65 px-3.5 py-2 text-[0.6rem] font-medium tracking-[0.16em] text-soft/85 uppercase backdrop-blur-md">
-                  Illustrative botanical photo
+                  Foto ilustrasi
                 </span>
                 <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-deep/70 p-5 backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-6">
                   <p className="text-[0.6rem] font-medium tracking-[0.18em] text-sage/80 uppercase">
-                    A field note
+                    Catatan
                   </p>
                   <p className="mt-2 font-display text-[1.45rem] leading-[1.12] font-medium tracking-[-0.025em] text-white sm:text-[1.65rem]">
-                    Every plant has a name. Every name opens a story.
+                    Setiap tanaman punya nama. Setiap nama punya cerita.
                   </p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-7">
-              <SectionLabel className="mb-5">The school behind the project</SectionLabel>
+              <SectionLabel className="mb-5">Di balik proyek ini</SectionLabel>
               <h2
                 id="about-school-heading"
                 className="font-display text-[clamp(2.15rem,3.8vw,3.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest"
               >
-                Rooted at <em className="font-medium not-italic">SMK Negeri 1 Adiwerna.</em>
+                Dari kelas <em className="font-medium not-italic">XI TKJ 2.</em>
               </h2>
               <p className="mt-5 max-w-2xl text-[0.98rem] leading-7 text-muted">
-                GreenSpace is a school garden project for SMK Negeri 1 Adiwerna, a vocational high
-                school in Adiwerna, Central Java, Indonesia. It is designed to help students and
-                visitors explore the botanical life of the school grounds and learn how to care
-                for it well.
+                GreenSpace adalah proyek taman kelas XI TKJ 2 di SMK Negeri 1 Adiwerna, Jawa
+                Tengah. Tujuannya membantu siswa dan pengunjung mengenal tanaman di taman kami dan
+                belajar cara merawatnya.
               </p>
               <p className="mt-4 max-w-2xl text-[0.98rem] leading-7 text-muted">
-                This public preview focuses on the botanical encyclopedia experience. Official
-                school statistics, verified garden plot records, school photography and student
-                accounts will be connected only after they are confirmed.
+                Saat ini website fokus pada ensiklopedia tanaman. Data petak, foto asli, dan akun
+                siswa akan ditambahkan setelah siap.
               </p>
 
               <dl className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -247,7 +243,7 @@ export default function About() {
             <div className="relative overflow-hidden rounded-panel bg-deep shadow-float">
               <ImageFrame
                 src={IMG.forestLight}
-                alt="Illustrative photo of sunlight filtering through tall green trees"
+                alt="Foto ilustrasi sinar matahari di antara pohon tinggi"
                 wrapperClassName="absolute inset-0"
                 imgClassName="scale-105"
                 style={{ objectPosition: 'center 50%' }}
@@ -257,30 +253,29 @@ export default function About() {
                 className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(7,31,22,0.94)_0%,rgba(7,31,22,0.74)_48%,rgba(7,31,22,0.32)_100%)]"
               />
               <div className="relative max-w-3xl px-6 py-14 text-warm sm:px-10 md:px-14 md:py-20 lg:px-16">
-                <SectionLabel tone="light">Explore GreenSpace</SectionLabel>
+                <SectionLabel tone="light">Jelajahi GreenSpace</SectionLabel>
                 <h2
                   id="about-cta-heading"
                   className="mt-5 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-white"
                 >
-                  Come see what&apos;s{' '}
-                  <em className="font-medium text-sage not-italic">growing.</em>
+                  Yuk, lihat yang{' '}
+                  <em className="font-medium text-sage not-italic">tumbuh.</em>
                 </h2>
                 <p className="mt-5 max-w-xl text-[0.97rem] leading-7 text-soft/80">
-                  Start with the plant directory, read a care field guide, or wander through the
-                  gallery. There is always another leaf to notice.
+                  Mulai dari daftar tanaman, baca tips perawatan, atau lihat galeri foto.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <ButtonLink to="/plants" variant="light">
-                    Explore plants
+                    Lihat tanaman
                     <ArrowUpRight aria-hidden size={16} />
                   </ButtonLink>
                   <ButtonLink to="/gallery" variant="ghost">
-                    Visit the gallery
+                    Buka galeri
                   </ButtonLink>
                 </div>
               </div>
               <p className="absolute right-5 bottom-4 hidden text-[0.6rem] tracking-[0.08em] text-soft/50 sm:block">
-                Illustrative botanical stock
+                Foto ilustrasi
               </p>
             </div>
           </Reveal>

@@ -105,7 +105,7 @@ export default function Lightbox({
           key="gallery-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${image.title} — gallery viewer`}
+          aria-label={`${image.title} — penampil foto`}
           className="fixed inset-0 z-[100] bg-deep/97 text-warm backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -120,7 +120,7 @@ export default function Lightbox({
                   className="size-1.5 shrink-0 rounded-full bg-sage"
                 />
                 <p className="truncate text-[0.64rem] font-medium tracking-[0.2em] text-sage uppercase">
-                  Botanical gallery
+                  Galeri
                 </p>
               </div>
 
@@ -134,7 +134,7 @@ export default function Lightbox({
                 <button
                   type="button"
                   onClick={onPrev}
-                  aria-label="Previous image"
+                  aria-label="Foto sebelumnya"
                   className={controlClass}
                 >
                   <ChevronLeft aria-hidden size={19} />
@@ -142,7 +142,7 @@ export default function Lightbox({
                 <button
                   type="button"
                   onClick={onNext}
-                  aria-label="Next image"
+                  aria-label="Foto berikutnya"
                   className={controlClass}
                 >
                   <ChevronRight aria-hidden size={19} />
@@ -151,7 +151,7 @@ export default function Lightbox({
                   ref={closeRef}
                   type="button"
                   onClick={onClose}
-                  aria-label="Close gallery viewer"
+                  aria-label="Tutup penampil foto"
                   className="grid size-11 shrink-0 place-items-center rounded-full bg-warm text-deep transition-colors duration-200 hover:bg-white"
                 >
                   <X aria-hidden size={19} />
@@ -187,9 +187,9 @@ export default function Lightbox({
                 </figcaption>
 
                 <p className="shrink-0 text-[0.65rem] leading-5 tracking-[0.04em] text-sage/65 sm:max-w-[14rem] sm:text-right">
-                  Illustrative botanical stock — not official school documentation.
+                  {image.image.illustrative ? 'Foto ilustrasi, bukan foto asli taman kelas.' : 'Foto galeri taman kelas.'}
                   <span className="mt-1 hidden text-sage/45 sm:block">
-                    Use ← → to browse · Esc to close
+                    Tekan ← → untuk geser · Esc untuk tutup
                   </span>
                 </p>
               </figure>

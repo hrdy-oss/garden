@@ -82,7 +82,7 @@ export default function PlantCard({
             {plant.shortDescription}
           </p>
           <span className="mt-4 inline-flex items-center gap-2 text-[0.66rem] font-semibold tracking-[0.17em] text-warm uppercase">
-            View plant profile
+            Lihat profil tanaman
             <ArrowUpRight
               aria-hidden
               size={14}

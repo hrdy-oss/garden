@@ -8,9 +8,9 @@ import { SectionLabel } from '../ui/SectionHeading'
 import { PageContainer } from '../layout/Containers'
 
 const aboutFacts = [
-  { label: 'Plants', detail: 'Profiles, names and care notes' },
-  { label: 'Garden', detail: 'Spaces mapped to real plots' },
-  { label: 'Learning', detail: 'Field notes for curious minds' },
+  { label: 'Tanaman', detail: 'Nama, profil, dan cara rawat' },
+  { label: 'Taman', detail: 'Lokasi dan petak taman kelas' },
+  { label: 'Belajar', detail: 'Catatan singkat dari taman' },
 ]
 
 export default function AboutIntro() {
@@ -26,7 +26,7 @@ export default function AboutIntro() {
             <div className="relative">
               <ImageFrame
                 src={IMG.greenhouseLeaves}
-                alt="Illustrative photo of layered tropical leaves inside a glasshouse"
+                alt="Foto ilustrasi daun tropis berlapis di rumah kaca"
                 ratio="4 / 5"
                 wrapperClassName="group rounded-card shadow-soft"
                 imgClassName="transition-transform duration-[1600ms] ease-out group-hover:scale-[1.035]"
@@ -35,38 +35,37 @@ export default function AboutIntro() {
               <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-xl border border-white/15 bg-deep/85 p-4 text-warm backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
                 <div>
                   <p className="text-[0.6rem] font-medium tracking-[0.2em] text-sage uppercase">
-                    Field note · 01
+                    Catatan · 01
                   </p>
                   <p className="mt-1.5 font-display text-xl leading-tight font-medium">
-                    A living encyclopedia.
+                    Ensiklopedia hidup.
                   </p>
                 </div>
                 <span className="rounded-full border border-white/15 px-2.5 py-1 text-[0.58rem] tracking-[0.12em] text-soft/75 uppercase">
-                  Illustrative
+                  Ilustrasi
                 </span>
               </div>
             </div>
             <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-[0.68rem] tracking-[0.04em] text-muted">
-              <span>Botanical learning · {SITE.school}</span>
+              <span>XI TKJ 2 · {SITE.school}</span>
               <span className="shrink-0 tabular-nums">01 / 04</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <SectionLabel className="mb-5">About GreenSpace</SectionLabel>
+            <SectionLabel className="mb-5">Tentang GreenSpace</SectionLabel>
             <h2
               id="about-heading"
               className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.02] font-medium tracking-[-0.04em] text-forest"
             >
-              Growing knowledge
+              Tumbuh bersama
               <span className="block">
-                <em className="font-medium text-forest/75 not-italic">through nature.</em>
+                <em className="font-medium text-forest/75 not-italic">tanaman.</em>
               </span>
             </h2>
             <p className="mt-6 max-w-xl text-[1rem] leading-8 text-muted">
-              GreenSpace is a digital botanical encyclopedia that documents the plants and garden
-              spaces of SMK Negeri 1 Adiwerna. It brings botanical knowledge closer to students
-              through exploration, photography, and educational information.
+              GreenSpace adalah ensiklopedia digital taman hijau kelas XI TKJ 2. Di sini kamu bisa
+              mengenal tanaman, melihat fotonya, dan belajar cara merawatnya dengan mudah.
             </p>
 
             <dl className="mt-8 grid gap-5 border-y border-line py-6 sm:grid-cols-3 sm:gap-4">
@@ -82,14 +81,14 @@ export default function AboutIntro() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
               <ButtonLink to="/about" variant="primary">
-                Discover our story
+                Kenali kami
                 <ArrowRight aria-hidden size={16} />
               </ButtonLink>
               <div className="border-l border-line pl-5 text-xs leading-5 text-muted">
                 <span className="block font-semibold tracking-[0.08em] text-forest uppercase">
                   {SITE.school}
                 </span>
-                Adiwerna, Central Java
+                Adiwerna, Jawa Tengah
               </div>
             </div>
           </Reveal>

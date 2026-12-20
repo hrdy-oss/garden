@@ -21,48 +21,48 @@ import { GARDEN_LOCATION } from '../content/site'
 const plannedFeatures = [
   {
     icon: MapPin,
-    title: 'Plot locations',
-    text: 'Real positions and boundaries, taken from the verified school layout.',
+    title: 'Lokasi petak',
+    text: 'Posisi dan batas petak taman kelas yang sebenarnya.',
   },
   {
     icon: Sprout,
-    title: 'What grows where',
-    text: 'The plants and garden beds connected to each plot record.',
+    title: 'Tanaman di tiap petak',
+    text: 'Daftar tanaman yang ada di setiap petak.',
   },
   {
     icon: Clock,
-    title: 'Seasonal notes',
-    text: 'Care tasks and observations gathered across the school year.',
+    title: 'Catatan rutin',
+    text: 'Jadwal rawat dan hasil pengamatan sepanjang tahun ajaran.',
   },
 ]
 
 const explorePaths = [
   {
     to: '/plants',
-    eyebrow: 'Plant directory',
-    title: 'Learn the names.',
-    text: 'Browse preview profiles that connect common names, scientific names and families with practical care notes.',
+    eyebrow: 'Daftar tanaman',
+    title: 'Kenali namanya.',
+    text: 'Lihat nama umum, nama ilmiah, famili, dan cara merawat setiap tanaman.',
     image: IMG.monsteraWhite,
     focal: 'center 45%',
-    alt: 'Illustrative photo of a monstera plant with broad green leaves',
+    alt: 'Foto ilustrasi monstera dengan daun hijau lebar',
   },
   {
     to: '/plant-care',
-    eyebrow: 'Plant care',
-    title: 'Understand the needs.',
-    text: 'Four field guides cover the essentials: reading light, watering with attention, starting with soil and tending with care.',
+    eyebrow: 'Perawatan',
+    title: 'Pahami kebutuhannya.',
+    text: 'Empat panduan dasar: cahaya, penyiraman, tanah, dan perawatan rutin.',
     image: IMG.seedlings,
     focal: 'center 50%',
-    alt: 'Illustrative photo of young seedlings growing in a nursery tray',
+    alt: 'Foto ilustrasi bibit muda di wadah semai',
   },
   {
     to: '/gallery',
-    eyebrow: 'Botanical gallery',
-    title: 'Look a little closer.',
-    text: 'A visual field notebook of foliage, flowers, trees and quiet details from the botanical world.',
+    eyebrow: 'Galeri',
+    title: 'Lihat lebih dekat.',
+    text: 'Kumpulan foto daun, bunga, pohon, dan detail kecil di taman.',
     image: IMG.yellowFlowers,
     focal: 'center 45%',
-    alt: 'Illustrative photo of golden-orange flowers against a blue sky',
+    alt: 'Foto ilustrasi bunga jingga keemasan dengan langit biru',
   },
 ]
 
@@ -70,19 +70,19 @@ export default function Garden() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Garden explorer"
+        eyebrow="Jelajah taman"
         title={
           <>
-            Walk the garden, <em className="font-medium not-italic">plot by plot.</em>
+            Taman kelas <em className="font-medium not-italic">XI TKJ 2.</em>
           </>
         }
-        description="The GreenSpace garden explorer will become a living plan of the SMK Negeri 1 Adiwerna school garden — a way to see where plants grow, how beds are arranged and what each corner needs."
+        description="Taman hijau kelas XI TKJ 2 ada di depan Bengkel TKJ 4, SMK Negeri 1 Adiwerna. Di sini kamu bisa melihat lokasi taman dan tanaman di setiap petaknya."
         aside={
           <p className="inline-flex items-start gap-2.5 rounded-2xl border border-line bg-white px-4 py-3 text-xs leading-5 text-muted">
             <Clock aria-hidden size={15} className="mt-0.5 shrink-0 text-forest" />
             <span>
-              <span className="font-semibold text-forest">Preview stage.</span> Verified plot
-              records and an official garden layout are not connected yet.
+              <span className="font-semibold text-forest">Masih tahap awal.</span> Data petak dan
+              denah taman belum tersambung.
             </span>
           </p>
         }
@@ -117,18 +117,17 @@ export default function Garden() {
               <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-7">
                   <Reveal>
-                    <SectionLabel tone="light">The real garden, mapped honestly</SectionLabel>
+                    <SectionLabel tone="light">Peta taman kelas</SectionLabel>
                     <h2
                       id="garden-map-heading"
                       className="mt-5 font-display text-[clamp(2.2rem,4.5vw,3.85rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white"
                     >
-                      A living map, <em className="font-medium not-italic text-sage">coming into focus.</em>
+                      Peta taman, <em className="font-medium not-italic text-sage">segera lengkap.</em>
                     </h2>
                     <p className="mt-5 max-w-xl text-[0.97rem] leading-7 text-soft/75">
-                      The garden explorer is being prepared to show real school plots — their
-                      locations, plantings and seasonal notes. Until verified records are
-                      available, this space stays deliberately open rather than guessing what the
-                      garden looks like.
+                      Halaman ini sedang disiapkan untuk menampilkan petak taman asli: lokasi,
+                      tanaman, dan catatan perawatannya. Sambil menunggu data lengkap, lokasi
+                      taman sudah bisa dilihat di peta.
                     </p>
                   </Reveal>
 
@@ -155,11 +154,11 @@ export default function Garden() {
                   <Reveal delay={0.12}>
                     <div className="mt-9 flex flex-wrap gap-3">
                       <ButtonLink to="/plants" variant="light">
-                        Explore the plant directory
+                        Lihat daftar tanaman
                         <ArrowUpRight aria-hidden size={16} />
                       </ButtonLink>
                       <ButtonLink to="/plant-care" variant="ghost">
-                        Read care notes
+                        Baca tips perawatan
                       </ButtonLink>
                     </div>
                   </Reveal>
@@ -170,10 +169,10 @@ export default function Garden() {
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.6rem] font-medium tracking-[0.18em] text-sage uppercase">
                         <Compass aria-hidden size={13} />
-                        Garden explorer
+                        Jelajah taman
                       </span>
                       <span className="text-[0.6rem] font-medium tracking-[0.18em] text-sage/60 uppercase">
-                        Preview
+                        Pratinjau
                       </span>
                     </div>
 
@@ -184,21 +183,21 @@ export default function Garden() {
                     <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-xs">
                       <div>
                         <dt className="text-[0.6rem] font-medium tracking-[0.16em] text-sage/60 uppercase">
-                          Garden location
+                          Lokasi taman
                         </dt>
                         <dd className="mt-1 font-medium text-soft/90">
-                          {GARDEN_LOCATION ? 'Verified' : 'Pending verification'}
+                          {GARDEN_LOCATION ? 'Terverifikasi' : 'Menunggu verifikasi'}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[0.6rem] font-medium tracking-[0.16em] text-sage/60 uppercase">
-                          Plot layout
+                          Denah petak
                         </dt>
-                        <dd className="mt-1 font-medium text-soft/90">Pending verification</dd>
+                        <dd className="mt-1 font-medium text-soft/90">Menunggu verifikasi</dd>
                       </div>
                     </dl>
                     <p className="mt-3 text-[0.7rem] leading-5 text-soft/55">
-                      Detailed plot boundaries are still pending official school records.
+                      Batas tiap petak masih menunggu data resmi dari sekolah.
                     </p>
                   </div>
                 </Reveal>
@@ -208,17 +207,17 @@ export default function Garden() {
         </PageContainer>
       </section>
 
-      <section aria-label="Explore other sections" className="pb-20 md:pb-28 lg:pb-32">
+      <section aria-label="Halaman lainnya" className="pb-20 md:pb-28 lg:pb-32">
         <PageContainer>
           <Reveal>
             <SectionHeading
-              eyebrow="While the map takes shape"
+              eyebrow="Sambil menunggu peta"
               title={
                 <>
-                  There is still plenty to <em className="font-medium not-italic">discover.</em>
+                  Masih banyak yang bisa <em className="font-medium not-italic">dilihat.</em>
                 </>
               }
-              description="The garden explorer is one part of GreenSpace. Explore the plant directory, care guides and botanical gallery in the meantime."
+              description="Sementara itu, lihat daftar tanaman, tips perawatan, dan galeri foto."
             />
           </Reveal>
 
@@ -248,7 +247,7 @@ export default function Garden() {
                     <p className="mt-3 flex-1 text-sm leading-6 text-muted">{path.text}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-forest uppercase">
                       <BookOpen aria-hidden size={14} />
-                      Start exploring
+                      Mulai lihat
                       <ArrowUpRight
                         aria-hidden
                         size={14}

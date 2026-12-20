@@ -5,6 +5,7 @@ import AdminLayout from './admin/AdminLayout'
 import AdminDashboard from './admin/pages/AdminDashboard'
 import AdminPlaceholder from './admin/pages/AdminPlaceholder'
 import AdminLogin from './admin/pages/AdminLogin'
+import AdminGallery from './admin/pages/AdminGallery'
 import PublicLayout from './components/layout/PublicLayout'
 import About from './pages/About'
 import Gallery from './pages/Gallery'
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="plants" element={<AdminPlaceholder title="Plants" description="Create and update plant records stored in Cloudflare D1." />} />
             <Route path="garden-condition" element={<AdminPlaceholder title="Garden condition" description="Create and update garden condition records stored in Cloudflare D1." />} />
+            <Route path="gallery" element={<AdminGallery />} />
           </Route>
         </Route>
         <Route element={<PublicLayout />}>

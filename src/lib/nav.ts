@@ -1,8 +1,8 @@
 export const NAV_ITEMS = [
-  { to: '/', label: 'Home' },
-  { to: '/plants', label: 'Plants' },
-  { to: '/garden', label: 'Garden' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/plant-care', label: 'Plant Care' },
-  { to: '/about', label: 'About' },
+  { to: '/', label: 'Beranda' },
+  { to: '/plants', label: 'Tanaman' },
+  { to: '/garden', label: 'Taman' },
+  { to: '/gallery', label: 'Galeri' },
+  { to: '/plant-care', label: 'Perawatan' },
+  { to: '/about', label: 'Tentang' },
 ] as const

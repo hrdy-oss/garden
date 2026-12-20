@@ -86,7 +86,7 @@ export default function SearchOverlay({
           key="search-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Search GreenSpace"
+          aria-label="Cari di GreenSpace"
           className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-24 sm:px-6 sm:pt-32"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -95,7 +95,7 @@ export default function SearchOverlay({
         >
           <button
             type="button"
-            aria-label="Close search"
+            aria-label="Tutup pencarian"
             className="absolute inset-0 cursor-default bg-deep/75 backdrop-blur-sm"
             onClick={onClose}
           />
@@ -111,15 +111,15 @@ export default function SearchOverlay({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[0.66rem] font-medium tracking-[0.2em] text-forest/75 uppercase">
-                  Search GreenSpace
+                  Cari di GreenSpace
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] text-forest sm:text-3xl">
-                  What would you like to <em className="font-medium not-italic">find?</em>
+                  Mau cari <em className="font-medium not-italic">apa?</em>
                 </h2>
               </div>
               <button
                 type="button"
-                aria-label="Close search"
+                aria-label="Tutup pencarian"
                 onClick={onClose}
                 className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-deep transition-colors hover:bg-soft"
               >
@@ -129,7 +129,7 @@ export default function SearchOverlay({
 
             <form onSubmit={submit} className="mt-6 flex flex-col gap-2.5 sm:flex-row" role="search">
               <label htmlFor="site-search" className="sr-only">
-                Search plants, collections or care topics
+                Cari tanaman, koleksi, atau tips perawatan
               </label>
               <div className="flex-1">
                 <SearchInput
@@ -137,7 +137,7 @@ export default function SearchOverlay({
                   ref={inputRef}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Try “hibiscus”, “shade trees” or “watering”"
+                  placeholder="Coba “kembang sepatu”, “peneduh”, atau “siram”"
                   autoComplete="off"
                 />
               </div>
@@ -145,14 +145,14 @@ export default function SearchOverlay({
                 type="submit"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-medium text-warm transition-colors hover:bg-deep"
               >
-                Search
+                Cari
                 <ArrowRight aria-hidden size={16} />
               </button>
             </form>
 
             <div className="mt-7 border-t border-line pt-5">
               <p className="text-[0.66rem] font-medium tracking-[0.18em] text-muted uppercase">
-                Browse a collection
+                Pilih koleksi
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {COLLECTIONS.map((collection) => (

@@ -26,7 +26,7 @@ export default function PublicLayout() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:text-warm"
       >
-        Skip to content
+        Langsung ke konten
       </a>
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

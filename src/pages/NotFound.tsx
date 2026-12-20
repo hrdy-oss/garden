@@ -22,11 +22,10 @@ export default function NotFound() {
                 404
               </p>
               <h1 className="mt-7 max-w-xl font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-forest">
-                This path hasn&apos;t <em className="font-medium not-italic">grown yet.</em>
+                Halaman ini <em className="font-medium not-italic">belum tumbuh.</em>
               </h1>
               <p className="mt-5 max-w-lg text-[0.98rem] leading-7 text-muted">
-                The page you were looking for may have moved, or the address may be incomplete.
-                Let&apos;s guide you back to something green.
+                Halaman yang kamu cari mungkin sudah pindah, atau alamatnya kurang tepat.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -34,13 +33,13 @@ export default function NotFound() {
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-forest px-6 text-sm font-medium text-warm transition-colors hover:bg-deep"
                 >
                   <ArrowLeft aria-hidden size={16} />
-                  Back to home
+                  Kembali ke beranda
                 </Link>
                 <Link
                   to="/plants"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full border border-forest/20 px-6 text-sm font-medium text-deep transition-colors hover:bg-soft"
                 >
-                  Explore plants
+                  Lihat tanaman
                   <ArrowUpRight aria-hidden size={16} />
                 </Link>
               </div>
@@ -76,10 +75,10 @@ export default function NotFound() {
                 </svg>
                 <div className="absolute inset-x-6 bottom-6 rounded-xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
                   <p className="text-[0.6rem] font-medium tracking-[0.2em] text-sage uppercase">
-                    Off the garden path
+                    Salah jalan
                   </p>
                   <p className="mt-2 font-display text-2xl leading-tight font-medium text-warm">
-                    Every detour is a chance to notice something new.
+                    Tidak apa-apa, sambil lihat-lihat tanaman lain.
                   </p>
                 </div>
               </div>

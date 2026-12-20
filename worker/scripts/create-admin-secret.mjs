@@ -54,7 +54,7 @@ try {
     const password = await ask(`Password admin ${index} (min 12 karakter, tidak ditampilkan): `, true)
     if (!email.includes('@') || password.length < 12) throw new Error('Email harus valid dan password minimal 12 karakter.')
     const salt = randomBytes(16)
-    const iterations = 310000
+    const iterations = 100000
     const hash = await derive(password, salt, iterations)
     admins.push({ email, salt: salt.toString('base64url'), hash: hash.toString('base64url'), iterations })
   }

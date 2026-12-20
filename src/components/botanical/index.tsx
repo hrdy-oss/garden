@@ -55,7 +55,7 @@ export const RatingStars = ({
 }) => (
   <span
     role="img"
-    aria-label={value > 0 ? `${value} out of ${max} stars` : 'Not yet rated'}
+    aria-label={value > 0 ? `${value} dari ${max} bintang` : 'Belum dinilai'}
     className={cn('inline-flex gap-1', className)}
   >
     {Array.from({ length: max }, (_, i) => (

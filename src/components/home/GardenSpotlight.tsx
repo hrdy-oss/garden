@@ -8,9 +8,9 @@ import { SectionLabel } from '../ui/SectionHeading'
 import { PageContainer } from '../layout/Containers'
 
 const futureDetails = [
-  { number: '01', label: 'Plot profile', detail: 'Official name and plot code from school records' },
-  { number: '02', label: 'Plant collection', detail: 'The species documented in that garden space' },
-  { number: '03', label: 'Garden photographs', detail: 'Verified images of the real school plot' },
+  { number: '01', label: 'Profil petak', detail: 'Nama dan kode petak taman' },
+  { number: '02', label: 'Daftar tanaman', detail: 'Tanaman yang ada di petak itu' },
+  { number: '03', label: 'Foto taman', detail: 'Foto asli petak taman kelas' },
 ]
 
 export default function GardenSpotlight({
@@ -31,7 +31,7 @@ export default function GardenSpotlight({
                 style={{ objectPosition: spotlight.image.focal ?? 'center' }}
               />
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-                <SectionLabel tone="light">Garden spotlight</SectionLabel>
+                <SectionLabel tone="light">Sorotan taman</SectionLabel>
                 <span className="mt-5 w-fit rounded-full border border-white/15 px-3 py-1.5 text-[0.62rem] tracking-[0.18em] text-soft/80 uppercase">
                   {spotlight.plotCode}
                 </span>
@@ -57,7 +57,7 @@ export default function GardenSpotlight({
                 </ul>
                 <div className="mt-8">
                   <ButtonLink to="/garden" variant="light">
-                    Explore Garden
+                    Lihat Taman
                     <ArrowUpRight aria-hidden size={17} />
                   </ButtonLink>
                 </div>
@@ -88,26 +88,25 @@ export default function GardenSpotlight({
 
               <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <div className="lg:col-span-6">
-                  <SectionLabel tone="light">Garden spotlight</SectionLabel>
+                  <SectionLabel tone="light">Sorotan taman</SectionLabel>
                   <h2
                     id="spotlight-heading"
                     className="mt-5 max-w-xl font-display text-[clamp(2.15rem,4.4vw,3.95rem)] leading-[1.02] font-medium tracking-[-0.04em] text-white"
                   >
-                    Explore the{' '}
-                    <em className="font-medium text-sage not-italic">green corners</em> of our school.
+                    Sudut hijau{' '}
+                    <em className="font-medium text-sage not-italic">kelas XI TKJ 2.</em>
                   </h2>
                   <p className="mt-5 max-w-lg text-[0.96rem] leading-7 text-soft/75">
-                    Behind every garden bed is a story of careful planting, daily attention and
-                    patient growth. The spotlight will introduce a real school plot, the plants it
-                    holds and the people who tend it.
+                    Setiap petak taman dirawat bersama oleh siswa XI TKJ 2. Nanti di sini akan tampil
+                    petak taman asli, tanamannya, dan siapa yang merawatnya.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <ButtonLink to="/garden" variant="light">
-                      Explore Garden
+                      Lihat Taman
                       <ArrowUpRight aria-hidden size={17} />
                     </ButtonLink>
                     <span className="rounded-full border border-white/15 px-4 py-2.5 text-xs text-soft/70">
-                      Official plot profiles coming soon
+                      Profil petak segera hadir
                     </span>
                   </div>
                 </div>
@@ -116,7 +115,7 @@ export default function GardenSpotlight({
                   <div className="rounded-card border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm sm:p-7">
                     <div className="flex items-center justify-between gap-4">
                       <span className="rounded-full bg-sage/15 px-3 py-1.5 text-[0.6rem] font-medium tracking-[0.18em] text-sage uppercase">
-                        Held for verified data
+                        Menunggu data asli
                       </span>
                       <span className="grid size-10 place-items-center rounded-full border border-white/15 text-sage">
                         <Sprout aria-hidden size={18} />
@@ -138,8 +137,7 @@ export default function GardenSpotlight({
                     </ul>
 
                     <p className="mt-6 border-t border-white/10 pt-4 text-[0.7rem] leading-5 text-soft/55">
-                      This space stays intentionally unpopulated until the school provides verified
-                      plot information and photography.
+                      Bagian ini sengaja dikosongkan sampai data dan foto petak taman siap.
                     </p>
                   </div>
                 </div>

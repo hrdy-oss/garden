@@ -8,6 +8,7 @@ Frontend tetap di Vercel. API berjalan di Cloudflare Workers dan data disimpan d
 - `worker/src/index.ts`: API, verifikasi password dan token sesi.
 - `worker/migrations/0001_initial.sql`: tabel `plants` dan `garden_conditions`.
 - `worker/migrations/0002_login_rate_limit.sql`: pembatasan percobaan login.
+- `worker/migrations/0003_gallery.sql`: tabel galeri dan pemindahan foto contoh yang sebelumnya tampil statis.
 - `worker/scripts/create-admin-secret.mjs`: membuat hash password untuk dua admin tanpa menampilkan password.
 
 ## 1. Instal dan login Wrangler
@@ -26,7 +27,7 @@ npx wrangler login
 npx wrangler d1 create greenspace-db
 ```
 
-Salin `database_id` dari output ke `worker/wrangler.toml`. Pastikan `FRONTEND_ORIGIN` di file yang sama sama persis dengan domain Vercel, termasuk `https://` dan tanpa garis miring di akhir.
+Salin `database_id` dari output ke `worker/wrangler.toml`. `FRONTEND_ORIGINS` berisi origin situs Vercel dan origin lokal yang dipisahkan koma. Tambahkan domain Preview Vercel yang dipakai secara eksplisit bila perlu. Jangan menambahkan garis miring di akhir origin.
 
 Terapkan semua migrasi:
 
@@ -57,7 +58,7 @@ Jalankan script interaktif berikut dari folder `worker`:
 node scripts/create-admin-secret.mjs
 ```
 
-Masukkan dua alamat email admin yang berbeda dan password kuat minimal 12 karakter. Saat mengetik password, karakter tidak ditampilkan. Script mencetak JSON berisi salt dan hash password, bukan password aslinya.
+Masukkan dua alamat email admin yang berbeda dan password kuat minimal 12 karakter. Saat mengetik password, karakter tidak ditampilkan. Script mencetak JSON berisi salt dan hash password, bukan password aslinya. Script memakai PBKDF2 SHA-256 100.000 iterasi agar cocok dengan batas Cloudflare Workers.
 
 Simpan JSON hasil script sebagai secret Worker:
 
@@ -85,6 +86,8 @@ Di Vercel, buka **Project Settings ? Environment Variables** dan atur:
 - Value: URL Worker tanpa `/api/health`, misalnya `https://greenspace-api.<subdomain>.workers.dev`
 - Environment: Production; tambahkan Preview jika dipakai.
 
-Redeploy frontend setelah mengubah environment variable. Pastikan alamat situs Vercel di `FRONTEND_ORIGIN` benar-benar sama dengan domain yang dibuka di browser.
+Redeploy frontend setelah mengubah environment variable. Pastikan alamat situs yang dibuka cocok dengan salah satu nilai di `FRONTEND_ORIGINS`.
 
 Jika password admin perlu diganti, jalankan ulang script pembuatan hash dan perbarui secret `ADMIN_USERS` dengan `npx wrangler secret put ADMIN_USERS`.
+
+Admin mengelola foto lewat `/admin/gallery`. Foto contoh lama dipindahkan ke D1 agar bisa diedit atau dihapus dari admin. Galeri publik dan preview beranda membaca `/api/gallery`.

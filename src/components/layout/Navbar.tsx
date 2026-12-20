@@ -17,7 +17,7 @@ export function BrandLogo({
   return (
     <Link
       to="/"
-      aria-label="GreenSpace home"
+      aria-label="Beranda GreenSpace"
       className={cn('group inline-flex shrink-0 items-center gap-2.5', className)}
     >
       <span
@@ -94,7 +94,7 @@ export default function Navbar() {
           <div className="flex h-16 items-center justify-between gap-6">
             <BrandLogo />
 
-            <nav aria-label="Main" className="hidden h-full items-center gap-7 lg:flex">
+            <nav aria-label="Menu utama" className="hidden h-full items-center gap-7 lg:flex">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -118,7 +118,7 @@ export default function Navbar() {
               <button
                 type="button"
                 ref={searchButtonRef}
-                aria-label="Search GreenSpace"
+                aria-label="Cari di GreenSpace"
                 onClick={() => {
                   setOpen(false)
                   setSearchOpen(true)
@@ -131,7 +131,7 @@ export default function Navbar() {
                 ref={menuButtonRef}
                 type="button"
                 className="grid size-10 place-items-center rounded-lg text-deep transition-colors duration-200 hover:bg-soft lg:hidden"
-                aria-label={open ? 'Close menu' : 'Open menu'}
+                aria-label={open ? 'Tutup menu' : 'Buka menu'}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 onClick={() => setOpen((value) => !value)}
@@ -145,7 +145,7 @@ export default function Navbar() {
             {open && (
               <motion.nav
                 id="mobile-menu"
-                aria-label="Mobile"
+                aria-label="Menu"
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -177,7 +177,7 @@ export default function Navbar() {
                 </div>
                 <div className="flex items-center justify-between pt-4 text-[0.68rem] tracking-[0.14em] text-muted uppercase">
                   <span>SMK Negeri 1 Adiwerna</span>
-                  <span>Botanical encyclopedia</span>
+                  <span>XI TKJ 2</span>
                 </div>
               </motion.nav>
             )}

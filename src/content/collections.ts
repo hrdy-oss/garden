@@ -4,78 +4,78 @@ import { IMG } from './media'
 export const COLLECTIONS: Collection[] = [
   {
     slug: 'ornamental',
-    name: 'Ornamental Plants',
-    shortName: 'Ornamental',
+    name: 'Tanaman Hias',
+    shortName: 'Hias',
     description:
-      'Foliage, form and texture that turn everyday corners into living displays.',
+      'Daun dan bentuk yang cantik untuk menghias sudut taman.',
     image: {
       src: IMG.monsteraWhite,
-      alt: 'Illustrative photo of a monstera plant with broad split leaves',
+      alt: 'Foto ilustrasi tanaman monstera dengan daun lebar berlubang',
       focal: 'center 45%',
       illustrative: true,
     },
   },
   {
     slug: 'flowering',
-    name: 'Flowering Plants',
-    shortName: 'Flowering',
+    name: 'Tanaman Bunga',
+    shortName: 'Bunga',
     description:
-      'Colour, scent and seasonal blooms that bring pollinators into the garden.',
+      'Bunga warna-warni yang mengundang kupu-kupu dan lebah.',
     image: {
       src: IMG.yellowFlowers,
-      alt: 'Illustrative photo of golden-orange flowers against a blue sky',
+      alt: 'Foto ilustrasi bunga jingga keemasan dengan langit biru',
       focal: 'center 45%',
       illustrative: true,
     },
   },
   {
     slug: 'medicinal',
-    name: 'Medicinal Plants',
-    shortName: 'Medicinal',
+    name: 'Tanaman Obat',
+    shortName: 'Obat',
     description:
-      'Aromatic and useful species traditionally valued for everyday wellness.',
+      'Tanaman berkhasiat yang sejak dulu dipakai untuk kesehatan.',
     image: {
       src: IMG.aloeVera,
-      alt: 'Illustrative close-up of an aloe vera plant with serrated leaves',
+      alt: 'Foto ilustrasi lidah buaya dengan daun berduri halus',
       focal: 'center 50%',
       illustrative: true,
     },
   },
   {
     slug: 'fruit',
-    name: 'Fruit Plants',
-    shortName: 'Fruit',
+    name: 'Tanaman Buah',
+    shortName: 'Buah',
     description:
-      'Edible harvests that connect planting, patience and the school table.',
+      'Tanaman yang buahnya bisa dipanen dan dinikmati bersama.',
     image: {
       src: IMG.bananaBunch,
-      alt: 'Illustrative photo of a bunch of green bananas on a banana plant',
+      alt: 'Foto ilustrasi tandan pisang hijau di pohonnya',
       focal: 'center 45%',
       illustrative: true,
     },
   },
   {
     slug: 'shade-trees',
-    name: 'Shade Trees',
-    shortName: 'Shade Trees',
+    name: 'Pohon Peneduh',
+    shortName: 'Peneduh',
     description:
-      'Broad canopies that cool the grounds and shelter birds and people alike.',
+      'Pohon rindang yang menyejukkan sekolah dan jadi rumah burung.',
     image: {
       src: IMG.acaciaTree,
-      alt: 'Illustrative photo of a wide-canopied tree in an open landscape',
+      alt: 'Foto ilustrasi pohon rindang di lahan terbuka',
       focal: 'center 50%',
       illustrative: true,
     },
   },
   {
     slug: 'other',
-    name: 'Other Collections',
-    shortName: 'Other',
+    name: 'Koleksi Lainnya',
+    shortName: 'Lainnya',
     description:
-      'Ferns, tropical accents and the unexpected details that complete a garden.',
+      'Pakis dan tanaman tropis lain yang melengkapi taman.',
     image: {
       src: IMG.fernClose,
-      alt: 'Illustrative photo of layers of deep green fern fronds',
+      alt: 'Foto ilustrasi daun pakis hijau berlapis',
       focal: 'center 50%',
       illustrative: true,
     },

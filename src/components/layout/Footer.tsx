@@ -17,23 +17,23 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <BrandLogo tone="light" />
             <p className="mt-6 max-w-sm text-[0.95rem] leading-7 text-sage">
-              A living botanical encyclopedia for SMK Negeri 1 Adiwerna — documenting plants,
-              garden spaces and the knowledge that grows between them.
+              Ensiklopedia taman hijau kelas XI TKJ 2, SMK Negeri 1 Adiwerna. Kenali tanaman,
+              taman, dan cara merawatnya.
             </p>
             <div className="mt-7 flex items-start gap-2.5 text-sm text-soft/80">
               <MapPin aria-hidden size={17} className="mt-0.5 shrink-0 text-sage" />
               <div>
                 <p className="font-medium text-soft">{SITE.school}</p>
-                <p className="mt-0.5 text-xs text-sage">Adiwerna, Central Java · Indonesia</p>
+                <p className="mt-0.5 text-xs text-sage">Adiwerna, Jawa Tengah · Indonesia</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-3 lg:col-start-7">
             <p className="text-[0.66rem] font-medium tracking-[0.2em] text-sage/70 uppercase">
-              Explore
+              Menu
             </p>
-            <nav aria-label="Footer" className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-1">
+            <nav aria-label="Menu bawah" className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-1">
               {NAV_ITEMS.map((item) => (
                 <Link key={item.to} to={item.to} className={footerLink}>
                   {item.label}
@@ -44,9 +44,9 @@ export default function Footer() {
 
           <div className="lg:col-span-3">
             <p className="text-[0.66rem] font-medium tracking-[0.2em] text-sage/70 uppercase">
-              Living collections
+              Koleksi tanaman
             </p>
-            <nav aria-label="Plant collections" className="mt-5 grid gap-3">
+            <nav aria-label="Koleksi tanaman" className="mt-5 grid gap-3">
               {COLLECTIONS.slice(0, 5).map((collection) => (
                 <Link
                   key={collection.slug}
@@ -62,7 +62,7 @@ export default function Footer() {
                 </Link>
               ))}
               <Link to="/plants" className="text-sm font-medium text-soft hover:text-warm">
-                View all plants →
+                Lihat semua tanaman →
               </Link>
             </nav>
           </div>
@@ -73,7 +73,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {SITE.name} · {SITE.school}
           </p>
           <p className="max-w-md md:text-right">
-            Photography is illustrative botanical stock until official school imagery is published.
+            Foto masih ilustrasi sampai foto asli taman kelas tersedia.
           </p>
         </div>
       </PageContainer>
